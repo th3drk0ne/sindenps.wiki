@@ -35,4 +35,11 @@ Password: sinden
 # Step 2: SindenPS Installation
 ## Connect to Raspberry Pi over SSH
 ### Using your SSH client of choice [Putty in this example]
+![alt](https://github.com/th3drk0ne/sindenps/blob/main/Media/Images/10.png)
+### Use The default credentials above
+![alt](https://github.com/th3drk0ne/sindenps/blob/main/Media/Images/11.png)
+### Install latest official Sinden driver
+```bash
+VERSION=latest sudo -E bash -c "$(wget -qO- "https://raw.githubusercontent.com/th3drk0ne/sindenps/master/setup.sh")"
+```
 
