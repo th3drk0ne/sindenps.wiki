@@ -42,4 +42,7 @@ Password: sinden
 ```bash
 VERSION=latest sudo -E bash -c "$(wget -qO- "https://raw.githubusercontent.com/th3drk0ne/sindenps/master/setup.sh")"
 ```
-
+### Reboot to complete the installation and configuration of the serial ports used by the PS2 Adruinos
+![alt](https://github.com/th3drk0ne/sindenps/blob/main/Media/Images/12.png)
+### When Successfully Deployed you will be able to accesst the management page <http://sindenps.local>
+![alt](https://github.com/th3drk0ne/sindenps/blob/main/Media/Images/13.png)
