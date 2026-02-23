@@ -1,5 +1,37 @@
-# Install the latest Raspberry Pi Imager
+# Step 1: OS Installation
+## Install the latest Raspberry Pi Imager
 ### [Raspberry Pi Imager](https://www.raspberrypi.com/software/)
 
 ### Device: Select target hardware
-![alt](https://github.com/th3drk0ne/sindenps/blob/main/Media/Images/0.png)
+![alt](https://github.com/th3drk0ne/sindenps/blob/main/Media/Images/1.jpg)
+### OS: Select Raspberry PI OS (other)
+![alt](https://github.com/th3drk0ne/sindenps/blob/main/Media/Images/2.jpg)
+### OS: Select Raspberry Pi OS Lite (32-bit)
+![alt](https://github.com/th3drk0ne/sindenps/blob/main/Media/Images/3.jpg)
+### Storage: select your attached SD card
+![alt](https://github.com/th3drk0ne/sindenps/blob/main/Media/Images/4.png)
+### Configuration: set hostname to sindenps
+![alt](https://github.com/th3drk0ne/sindenps/blob/main/Media/Images/5.png)
+### Customisation: Set locale to match your region
+![alt](https://github.com/th3drk0ne/sindenps/blob/main/Media/Images/6.jpg)
+### Customisation: set username and password to sinden (password can be changed later)
+![alt](https://github.com/th3drk0ne/sindenps/blob/main/Media/Images/7.png)
+### Customisation: set the SSID and password of your WiFi. Required to connect via ssh
+![alt](https://github.com/th3drk0ne/sindenps/blob/main/Media/Images/8.png)
+### Customisation: SSH Authentication, must be enabled
+![alt](https://github.com/th3drk0ne/sindenps/blob/main/Media/Images/9.png)
+
+The rest of the Wizard is default so click next to complete the setup
+Insert into your Raspberry pi and give it 5-10 minutes to configure, if the settings above
+are set correctly and you have the correct WiFi details you will be able to connect via
+SSH using putty
+Hostname: sindenps.local
+Username: sinden
+Password: sinden
+
+---
+
+# Step 2: SindenPS Installation
+## Connect to Raspberry Pi over SSH
+### Using your SSH client of choice [Putty in this example]
+
