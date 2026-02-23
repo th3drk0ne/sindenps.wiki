@@ -38,7 +38,7 @@ Password: sinden
 ![alt](https://github.com/th3drk0ne/sindenps/blob/main/Media/Images/10.png)
 ### Use The default credentials above
 ![alt](https://github.com/th3drk0ne/sindenps/blob/main/Media/Images/11.png)
-### Install Sinden PS with the latest official Sinden driver
+### Install SindenPS with the latest official Sinden driver
 ```bash
 VERSION=latest sudo -E bash -c "$(wget -qO- "https://raw.githubusercontent.com/th3drk0ne/sindenps/master/setup.sh")"
 ```
