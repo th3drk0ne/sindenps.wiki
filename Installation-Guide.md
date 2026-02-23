@@ -25,7 +25,7 @@ The rest of the Wizard is default so click next to complete the setup\
 Insert into your Raspberry pi and give it 5-10 minutes to configure\
 If the settings above are set correctly and you have the correct WiFi details you will be able to connect via
 SSH using putty\
-
+<br>
 Hostname: sindenps.local\
 Username: sinden\
 Password: sinden
