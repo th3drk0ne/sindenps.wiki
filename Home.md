@@ -29,7 +29,7 @@ SindenPS supports two output modes:
 #### **2. G-Con45 Mode (Auto‑Switching)**
 - Uses an **Arduino Nano Supermini**  
 - Emulates a **G-Con45**  
-- Activated automatically when the Nano is detected on the USB bus  
+- Activated automatically when the Arduino Nano is detected on the USB bus  
 - Automatically reverts to G-Con2 mode when removed  
 
 Mode switching is handled seamlessly by the Monitoring Service.
