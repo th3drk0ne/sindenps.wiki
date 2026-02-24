@@ -11,7 +11,7 @@ Powered by Raspberry Pi • Dual‑Mode • Dashboard Controlled
 SindenPS is a complete lightgun driver and management platform designed to bring the Sinden Lightgun to real PlayStation 1 & 2 hardware.  
 Running entirely on a Raspberry Pi, SindenPS translates Sinden tracking data into authentic G-Con2 or G-Con45 signals using official Sinden Lightgun Drivers and dedicated Arduino hardware.
 
-The system features automatic mode switching, a full web dashboard, service management, driver version control, and profile‑based configuration — all designed for Original hardware, cabinet builds, plug‑and‑play setups, and long‑term reliability.
+The system features automatic mode switching, a full web dashboard, service management, driver version control, and profile‑based configuration — all designed for Original hardware, plug‑and‑play setups, and long‑term reliability.
 
 ---
 
