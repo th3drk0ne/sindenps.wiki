@@ -132,4 +132,4 @@ PCB Thickness: 1.6 mm
 [PCB Gerber](https://github.com/th3drk0ne/sindenps/blob/main/PCB/Gerber/Gerber_Sinden-PS2-PiZero2W-Hat_PCB_Sinden-PS2-PiZero2W-Hat_2026-02-21.zip?raw=true)\
 PCB Thickness: 1.2 mm
 
-
+[PCB Ordering Guide](https://github.com/th3drk0ne/sindenps/wiki/Order-PCB)
