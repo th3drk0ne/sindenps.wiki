@@ -74,14 +74,14 @@ The dashboard detects the active mode and loads the correct configuration set:
 - G-Con2 settings  
 - G-Con45 settings  
 
+
 Options include:
-- Coordinate scaling  
-- Deadzones  
-- Smoothing  
-- Offscreen behaviour  
+- Recoil Configuration
+- Camera Resolution
+- Serial Port Configuration
+- Offscreen behaviour
 - Button mapping  
-- Recoil tuning  
-- Serial timing  
+- Lightgun Calibration and Offsets 
 
 ### **Profiles**
 - Save and load named configuration profiles  
