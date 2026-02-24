@@ -114,25 +114,15 @@ PlayStation 1 or 2
 
 ```
 /driver
-    guncon2/
-    gcon45/
-    common/
+    arm32/
+    aarch64/
+    x86_64/
 
-/dashboard
-    ui/
-    backend/
-    services/
+/Linux
+    opt/
+    home/
+    etc/
 
-/arduino
-    pro_micro_guncon2/
-    nano_gcon45/
-
-/docs
-    overview.md
-    driver_modes.md
-    dashboard.md
-    serial_protocol.md
-    recoil_profiles.md
 ```
 
 ---
@@ -143,11 +133,6 @@ PlayStation 1 or 2
 - Provide a stable, user‑friendly platform with zero command‑line requirements  
 - Support both G-Con2 and G-Con45 titles through seamless hardware detection  
 - Offer a polished, user‑friendly dashboard for configuration and monitoring  
-
----
-
-## 📜 License
-[Choose a license appropriate for your project]
 
 ---
 
