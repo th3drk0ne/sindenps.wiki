@@ -123,7 +123,7 @@ SindenPS is fully compatible with all existing Arduino based adapters as it is b
 I have created some easily reproducible hats and adapters for G-Con2 and G-Con45
 
 ---
-### SindenPS Ps1 Adapter v2
+### SindenPS PS1 Adapter v2
 ![SindenPS-PS1V2](https://github.com/th3drk0ne/sindenps/blob/main/PCB/Images/SindenPS-PS1V2.png)
 
 [PCB Gerber](https://github.com/th3drk0ne/sindenps/blob/main/PCB/Gerber/Gerber_Sinden-PS1-Adapter-v2-Rev-1.1_PCB_Sinden-PS1-Adapter-v2-Rev-1.1_2026-02-21.zip?raw=true)\
