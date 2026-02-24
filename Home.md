@@ -79,10 +79,10 @@ Options include:
 - Recoil Configuration
 - Camera Resolution
 - Serial Port Configuration
-- Offscreen behaviour
+- Offscreen Reload Behaviour
 - Button mapping  
 - Lightgun Calibration and Offsets
-- Separate Settings for Player 1 and 2 (some settings like camera resolution are global)
+- Separate Settings for Player 1 & 2 (Some settings like camera resolution are global)
 
 ### **Profiles**
 - Save and load named configuration profiles  
