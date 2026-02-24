@@ -133,6 +133,7 @@ PlayStation 1 or 2
 
 ## 🚀 Project Goals
 
+- Simplify the process for building the driver translation device for real PlayStation 1 and 2 hardware
 - Deliver the most accurate modern‑display lightgun experience on real PS1 and PS2 hardware  
 - Provide a stable, user‑friendly platform with zero command‑line requirements  
 - Support both G-Con2 and G-Con45 titles through seamless hardware detection  
