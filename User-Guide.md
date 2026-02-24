@@ -115,10 +115,10 @@ You’ll be asked to confirm before shutdown.
 ---
 # G-Con2 and G-Con45 Hardware
 
-## Existing Arduino Based PS1 and PS2 adapters
+## 1. Existing Arduino Based PS1 and PS2 adapters
 SindenPS is fully compatible with all existing Arduino based adapters as it is based around the original OG Console Guides hardware instructions
 
-## SindenPS PCB Based Adapters and PI Hats
+## 2. SindenPS PCB Based Adapters and PI Hats
 
 I have created some easily reproducible hats and adapters for G-Con2 and G-Con45
 
@@ -126,7 +126,7 @@ I have created some easily reproducible hats and adapters for G-Con2 and G-Con45
 [PCB Gerber](https://github.com/th3drk0ne/sindenps/blob/main/PCB/Gerber/Gerber_Sinden-PS1-Adapter-v2-Rev-1.1_PCB_Sinden-PS1-Adapter-v2-Rev-1.1_2026-02-21.zip?raw=true)
 ### SindenPS PS2 Hat v2
 [PCB Gerber](https://github.com/th3drk0ne/sindenps/blob/main/PCB/Gerber/Gerber_Sinden-Pi-PS2-Hat-v2_Sinden-Pi-PS2-Hat-v2_2026-02-21.zip?raw=true)
-### Sinden PS2 piZero2W Hat
+### Sinden PS2 PiZero2W Hat
 [PCB Gerber](https://github.com/th3drk0ne/sindenps/blob/main/PCB/Gerber/Gerber_Sinden-PS2-PiZero2W-Hat_PCB_Sinden-PS2-PiZero2W-Hat_2026-02-21.zip?raw=true)
 
 
