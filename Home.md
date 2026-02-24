@@ -75,7 +75,6 @@ The dashboard detects the active mode and loads the correct configuration set:
 - G-Con2 settings  
 - G-Con45 settings  
 
-
 Options include:
 - Recoil Configuration
 - Camera Resolution
