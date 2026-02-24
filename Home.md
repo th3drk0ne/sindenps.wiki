@@ -139,7 +139,7 @@ PlayStation 1 or 2
 
 ## 🚀 Project Goals
 
-- Deliver the most accurate modern‑display lightgun experience on real PS1 andPS2 hardware  
+- Deliver the most accurate modern‑display lightgun experience on real PS1 and PS2 hardware  
 - Provide a stable, user‑friendly platform with zero command‑line requirements  
 - Support both G-Con2 and G-Con45 titles through seamless hardware detection  
 - Offer a polished, user‑friendly dashboard for configuration and monitoring  
