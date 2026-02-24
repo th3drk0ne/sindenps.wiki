@@ -1,4 +1,4 @@
-# Step 1: OS Installation
+# Step 1: Base OS Installation
 ## Install the latest Raspberry Pi Imager
 ### [Raspberry Pi Imager](https://www.raspberrypi.com/software/)
 
