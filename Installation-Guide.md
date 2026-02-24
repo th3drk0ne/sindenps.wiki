@@ -49,4 +49,5 @@ VERSION=latest sudo -E bash -c "$(wget -qO- "https://raw.githubusercontent.com/t
 
 When successfully deployed you will be able to access the management page here
 <http://sindenps.local>
+
 ![alt](https://github.com/th3drk0ne/sindenps/blob/main/Media/Images/13.png)
