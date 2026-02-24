@@ -111,6 +111,7 @@ From the **Services** tab:
 
 You’ll be asked to confirm before shutdown.
 
+✅ That’s it — your SindenPS system is ready to use.
 ---
 # G-Con2 and G-Con45 Hardware
 
@@ -129,4 +130,3 @@ I have created some easily reproducible hats and adapters for G-Con2 and G-Con45
 [PCB Gerber](https://github.com/th3drk0ne/sindenps/blob/main/PCB/Gerber/Gerber_Sinden-PS2-PiZero2W-Hat_PCB_Sinden-PS2-PiZero2W-Hat_2026-02-21.zip?raw=true)
 
 
-✅ That’s it — your SindenPS system is ready to use.
