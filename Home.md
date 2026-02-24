@@ -81,7 +81,8 @@ Options include:
 - Serial Port Configuration
 - Offscreen behaviour
 - Button mapping  
-- Lightgun Calibration and Offsets 
+- Lightgun Calibration and Offsets
+- Separate Settings for Player 1 and 2 (some settings like camera resolution are global)
 
 ### **Profiles**
 - Save and load named configuration profiles  
