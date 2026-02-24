@@ -124,12 +124,12 @@ I have created some easily reproducible hats and adapters for G-Con2 and G-Con45
 
 ### SindenPS Ps1 Adapter v2
 [PCB Gerber](https://github.com/th3drk0ne/sindenps/blob/main/PCB/Gerber/Gerber_Sinden-PS1-Adapter-v2-Rev-1.1_PCB_Sinden-PS1-Adapter-v2-Rev-1.1_2026-02-21.zip?raw=true)\
-Thickness: 1 mm
+PCB Thickness: 1 mm
 ### SindenPS PS2 Hat v2
-[PCB Gerber](https://github.com/th3drk0ne/sindenps/blob/main/PCB/Gerber/Gerber_Sinden-Pi-PS2-Hat-v2_Sinden-Pi-PS2-Hat-v2_2026-02-21.zip?raw=true)\\
-Thickness: 1.6 mm
+[PCB Gerber](https://github.com/th3drk0ne/sindenps/blob/main/PCB/Gerber/Gerber_Sinden-Pi-PS2-Hat-v2_Sinden-Pi-PS2-Hat-v2_2026-02-21.zip?raw=true)\
+PCB Thickness: 1.6 mm
 ### Sinden PS2 PiZero2W Hat
 [PCB Gerber](https://github.com/th3drk0ne/sindenps/blob/main/PCB/Gerber/Gerber_Sinden-PS2-PiZero2W-Hat_PCB_Sinden-PS2-PiZero2W-Hat_2026-02-21.zip?raw=true)\
-Thickness: 1.2 mm
+PCB Thickness: 1.2 mm
 
 
