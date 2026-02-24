@@ -1,5 +1,6 @@
  
 ![SindenPS](https://github.com/th3drk0ne/sindenps/blob/main/Media/Images/0.png)
+---
 Lightgun Driver Platform for PlayStation 1 & 2  
 Powered by Raspberry Pi • Dual‑Mode • Dashboard Controlled
 
