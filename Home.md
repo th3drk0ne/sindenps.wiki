@@ -86,7 +86,7 @@ Options include:
 ### **Profiles**
 - Save and load named configuration profiles  
 - Delete profiles  
-- Includes **pre‑configured recoil profiles**:
+- Includes **pre‑configured profiles**:
    - Default
    - High-Resolution
    - Recoil-Arcade-Light
