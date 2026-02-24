@@ -14,10 +14,10 @@ From a phone, tablet, or PC on the same network, open a browser and go to:
 ### 3. Check Status (Top Bar)
 At the top of the page you’ll see:
 - **Logo + Mode Icon**
-  - <img src="https://github.com/th3drk0ne/sindenps/blob/main/Linux/opt/lightgun-dashboard/ps1.png" width=10% height=10% align="bottom"> = PS1 mode
-  - ![alt](https://github.com/th3drk0ne/sindenps/blob/main/Linux/opt/lightgun-dashboard/ps2.png) = PS2 mode
-  - <img src="https://github.com/th3drk0ne/sindenps/blob/main/Linux/opt/lightgun-dashboard/load.png" width=10% height=10% align="bottom"> = service starting / mode not detected
-  - <img src="https://github.com/th3drk0ne/sindenps/blob/main/Linux/opt/lightgun-dashboard/offline.png" width=10% height=10% align="bottom"> = lightgun service not running
+  - PS1 mode = <img src="https://github.com/th3drk0ne/sindenps/blob/main/Linux/opt/lightgun-dashboard/ps1.png" width=10% height=10% align="bottom"> 
+  - PS2 mode = <img src="https://github.com/th3drk0ne/sindenps/blob/main/Linux/opt/lightgun-dashboard/ps2.png" width=10% height=10% align="bottom">
+  - Service starting / Mode not detected = <img src="https://github.com/th3drk0ne/sindenps/blob/main/Linux/opt/lightgun-dashboard/load.png" width=10% height=10% align="bottom"> 
+  - lightgun service not running = <img src="https://github.com/th3drk0ne/sindenps/blob/main/Linux/opt/lightgun-dashboard/offline.png" width=10% height=10% align="bottom"> 
 
 If the icon shows <img src="https://github.com/th3drk0ne/sindenps/blob/main/Linux/opt/lightgun-dashboard/offline.png" width=8% height=8% align="bottom">, go to the **Services** tab and start the service.
 
