@@ -84,9 +84,10 @@ Options include:
 - Lightgun Calibration and Offsets
 - Separate Settings for Player 1 & 2 (Some settings like camera resolution are global)
 
-### **Profiles**
-- Save and load named configuration profiles  
-- Delete profiles  
+**Profile Management**
+- Save and load named configuration profiles
+- Delete Existing profiles 
+- Profiles are backed up during driver upgrades and can be restored 
 - Includes **pre‑configured profiles**:
    - Default
    - High-Resolution
