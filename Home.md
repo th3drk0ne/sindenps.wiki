@@ -56,12 +56,11 @@ Each service includes:
 - Live service‑specific logs  
 - Status indicators  
 
-## **Raspberry Pi Power Controls**
+**Raspberry Pi Power Controls**
 - Reboot  
 - Shutdown  
 
-
-## **Driver Version Channels**
+**Driver Version Channels**
 Switch between:
 - **Latest** (current stable)  
 - **Previous** (fallback)  
@@ -69,7 +68,8 @@ Switch between:
 
 Channel switching automatically restarts services and updates the active driver.
 
-### **Mode‑Aware Configuration**
+### **Configuration Tab**
+**Mode‑Aware Configuration**
 The dashboard detects the active mode and loads the correct configuration set:
 - G-Con2 settings  
 - G-Con45 settings  
