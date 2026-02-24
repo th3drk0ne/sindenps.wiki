@@ -97,13 +97,13 @@ Options include:
 ```
 Sinden Lightgun
         ↓
-Raspberry Pi (SindenPS Driver)
+Raspberry Pi (Sinden LightgunMono Driver)
         ↓
 Mode Translator (G-Con2 or G-Con45)
         ↓
 Arduino Output Device
         ↓
-PlayStation 2
+PlayStation 1 or 2
 ```
 
 ---
