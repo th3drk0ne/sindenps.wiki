@@ -1,3 +1,5 @@
+![SindenPS](https://github.com/th3drk0ne/sindenps/blob/main/Media/Images/0.png)
+---
 # Step 1: Base OS Installation
 ## Install the latest Raspberry Pi Imager
 ### [Raspberry Pi Imager](https://www.raspberrypi.com/software/)
