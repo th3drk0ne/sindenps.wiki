@@ -87,10 +87,13 @@ Options include:
 - Save and load named configuration profiles  
 - Delete profiles  
 - Includes **pre‑configured recoil profiles**:
-  - Soft  
-  - Arcade  
-  - Aggressive  
-  - Silent  
+   - Default
+   - High-Resolution
+   - Recoil-Arcade-Light
+   - Recoil-Arcade-Strong
+   - Recoil-MachineGun
+   - Recoil-Shotgun
+   - Recoil-Soft 
 
 ---
 
