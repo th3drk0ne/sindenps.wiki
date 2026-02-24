@@ -23,7 +23,7 @@ SindenPS supports two output modes:
 #### **1. G-Con2 Mode (Default)**
 - Uses an **Arduino Pro Micro**  
 - Emulates a native **G-Con2 USB device**  
-- Automatically active when no GCon45 device is detected  
+- Automatically active when no G-Con45 device is detected  
 - Ideal for the majority of PS2 lightgun titles  
 
 #### **2. G-Con45 Mode (Auto‑Switching)**
