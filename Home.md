@@ -1,13 +1,13 @@
 # SindenPS  
-Modern Lightgun Driver Platform for PlayStation 2  
+Lightgun Driver Platform for PlayStation 1 & 2  
 Powered by Raspberry Pi • Dual‑Mode • Dashboard Controlled
 
 ---
 
 ## 🎯 Overview
 
-SindenPS is a complete lightgun driver and management platform designed to bring the Sinden Lightgun to real PlayStation 2 hardware.  
-Running entirely on a Raspberry Pi, SindenPS translates Sinden tracking data into authentic GunCon2 or GCon45 signals using dedicated Arduino hardware.
+SindenPS is a complete lightgun driver and management platform designed to bring the Sinden Lightgun to real PlayStation 1 & 2 hardware.  
+Running entirely on a Raspberry Pi, SindenPS translates Sinden tracking data into authentic G-Con2 or G-Con45 signals using dedicated Arduino hardware.
 
 The system features automatic mode switching, a full web dashboard, service management, driver version control, and profile‑based configuration — all designed for cabinet builds, plug‑and‑play setups, and long‑term reliability.
 
@@ -18,17 +18,17 @@ The system features automatic mode switching, a full web dashboard, service mana
 ### **Dual‑Mode Operation**
 SindenPS supports two output modes:
 
-#### **1. GunCon2 Mode (Default)**
+#### **1. G-Con2 Mode (Default)**
 - Uses an **Arduino Pro Micro**  
-- Emulates a native **GunCon2 USB device**  
+- Emulates a native **G-Con2 USB device**  
 - Automatically active when no GCon45 device is detected  
 - Ideal for the majority of PS2 lightgun titles  
 
-#### **2. GCon45 Mode (Auto‑Switching)**
-- Uses an **Arduino Nano**  
-- Emulates a **GCon45**  
+#### **2. G-Con45 Mode (Auto‑Switching)**
+- Uses an **Arduino Nano Supermini**  
+- Emulates a **G-Con45**  
 - Activated automatically when the Nano is detected on the USB bus  
-- Automatically reverts to GunCon2 mode when removed  
+- Automatically reverts to G-Con2 mode when removed  
 
 Mode switching is handled seamlessly by the Monitoring Service.
 
@@ -47,7 +47,7 @@ SindenPS includes a full web‑based dashboard for managing the entire system:
 ### **Services Tab**
 Manage the two core background services:
 - **Lightgun Service**  
-- **Monitoring Service**
+- **Lightgun-Monitor Service**
 
 Each service includes:
 - Start/stop controls  
@@ -58,7 +58,6 @@ Each service includes:
 - Reboot  
 - Shutdown  
 
-Perfect for cabinet installations.
 
 ### **Driver Version Channels**
 Switch between:
@@ -70,8 +69,8 @@ Channel switching automatically restarts services and updates the active driver.
 
 ### **Mode‑Aware Configuration**
 The dashboard detects the active mode and loads the correct configuration set:
-- GunCon2 settings  
-- GCon45 settings  
+- G-Con2 settings  
+- G-Con45 settings  
 
 Options include:
 - Coordinate scaling  
@@ -84,7 +83,7 @@ Options include:
 
 ### **Profiles**
 - Save and load named configuration profiles  
-- Duplicate or delete profiles  
+- Delete profiles  
 - Includes **pre‑configured recoil profiles**:
   - Soft  
   - Arcade  
@@ -100,7 +99,7 @@ Sinden Lightgun
         ↓
 Raspberry Pi (SindenPS Driver)
         ↓
-Mode Translator (GunCon2 or GCon45)
+Mode Translator (G-Con2 or G-Con45)
         ↓
 Arduino Output Device
         ↓
@@ -138,9 +137,9 @@ PlayStation 2
 
 ## 🚀 Project Goals
 
-- Deliver the most accurate modern‑display lightgun experience on real PS2 hardware  
-- Provide a stable, cabinet‑friendly platform with zero command‑line requirements  
-- Support both GunCon2 and GCon45 titles through seamless hardware detection  
+- Deliver the most accurate modern‑display lightgun experience on real PS1 andPS2 hardware  
+- Provide a stable, user‑friendly platform with zero command‑line requirements  
+- Support both G-Con2 and G-Con45 titles through seamless hardware detection  
 - Offer a polished, user‑friendly dashboard for configuration and monitoring  
 
 ---
