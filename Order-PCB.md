@@ -63,7 +63,7 @@ These settings work for most hobby and open‑source boards:
 | Setting | Recommended Value |
 |------|------------------|
 | Layers | 2 |
-| Thickness | 1.6 mm |
+| Thickness | PS2 Hat 1.6mm / PS1 Adapter 1mm /PS2 PiZero2W Hat 1.2mm|
 | Material | FR‑4 |
 | Copper Weight | 1 oz |
 | Surface Finish | HASL (Lead‑Free) or ENIG |
@@ -96,7 +96,7 @@ PCBWay will automatically:
 Use these settings unless you know otherwise:
 
 - **Layers:** 2
-- **Thickness:** 1.6 mm
+- **Thickness:** PS2 Hat 1.6 mm / PS1 adapter 1 mm / PS2 PiZero2W Hat 1.2 mm
 - **Copper:** 1 oz
 - **Surface Finish:** HASL (Lead‑Free)
 - **Solder Mask:** Your choice
@@ -149,7 +149,7 @@ JLCPCB will automatically detect:
 Recommended options:
 
 - **Layers:** 2
-- **Thickness:** 1.6 mm
+- **Thickness:**  PS2 Hat 1.6 mm / PS1 adapter 1 mm / PS2 PiZero2W Hat 1.2 mm
 - **Material:** FR‑4
 - **Copper Weight:** 1 oz
 - **Surface Finish:** HASL (Lead‑Free)
