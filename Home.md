@@ -61,7 +61,8 @@ Each service includes:
 - Shutdown  
 
 **Driver Version Channels**
-Switch between:\
+
+Switch between:
 - **Latest** (current stable)  
 - **Previous** (fallback)  
 - **Beta** (experimental)
