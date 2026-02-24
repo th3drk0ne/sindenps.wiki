@@ -130,7 +130,7 @@ I have created some easily reproducible hats and adapters for G-Con2 and G-Con45
 PCB Thickness: 1 mm
 
 BOM:\
-PCB Audio Connector TH_PJ-320A\
+PCB Audio Connector PJ-320A\
 PS2 Male 90degree Connector\
 <img width="432" height="308" alt="image" src="https://github.com/th3drk0ne/sindenps/blob/main/PCB/Images/PS2-connector.png" />
 
