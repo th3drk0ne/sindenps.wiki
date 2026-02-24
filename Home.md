@@ -40,7 +40,7 @@ Mode switching is handled seamlessly by the Monitoring Service.
 
 SindenPS includes a full web‑based dashboard for managing the entire system:
 
-### **Driver Activity Log**
+### **Lightgun Log**
 - Real‑time view of driver events  
 - Mode switching notifications  
 - USB detection logs  
@@ -56,12 +56,12 @@ Each service includes:
 - Live service‑specific logs  
 - Status indicators  
 
-### **Raspberry Pi Power Controls**
+## **Raspberry Pi Power Controls**
 - Reboot  
 - Shutdown  
 
 
-### **Driver Version Channels**
+## **Driver Version Channels**
 Switch between:
 - **Latest** (current stable)  
 - **Previous** (fallback)  
