@@ -34,7 +34,7 @@ If the icon shows <img src="https://github.com/th3drk0ne/sindenps/blob/main/Linu
 
 ---
 
-### 5. Verify Platform (G-Con2 / GCon45)
+### 5. Verify Platform (G-Con2 / G-Con45)
 - The platform is detected automatically
 - The active mode is shown by:
   - The **icon** next to the logo
