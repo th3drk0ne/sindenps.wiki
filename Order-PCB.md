@@ -199,10 +199,6 @@ Ordering more is usually cheaper per board.
 ### Which manufacturer should I choose?
 - **PCBWay:** Excellent customer review process and photos
 - **JLCPCB:** Very fast and often cheaper for small boards
-
-### Can I order assembled boards (PCBA)?
-Yes, both services support assembly, but it requires:
-- BOM file
-- Pick‑and‑place file  
+ 
 This guide covers **PCB fabrication only**.
 
