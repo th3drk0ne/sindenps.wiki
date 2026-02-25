@@ -206,17 +206,3 @@ Yes, both services support assembly, but it requires:
 - Pick‑and‑place file  
 This guide covers **PCB fabrication only**.
 
----
-
-## Tips for Sharing This Project
-
-If others will order this PCB:
-- Include this README
-- Provide the Gerber ZIP clearly labeled
-- Mention tested manufacturer and settings
-
----
-
-## License / Usage
-
-This guide may be freely reused or modified for personal, educational, or open‑source hardware projects.
