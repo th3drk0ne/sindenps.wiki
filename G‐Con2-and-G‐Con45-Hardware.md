@@ -1,0 +1,64 @@
+---
+# G-Con2 and G-Con45 Hardware
+
+## 1. Existing Arduino Based PS1 and PS2 adapters
+SindenPS is fully compatible with all existing Arduino based adapters as it is based around the original OG Console Guides hardware instructions
+
+## 2. SindenPS PCB Based Adapters and PI Hats
+
+I have created some easily reproducible hats and adapters for G-Con2 and G-Con45
+
+---
+### SindenPS PS1 Adapter v2
+![SindenPS-PS1V2](https://github.com/th3drk0ne/sindenps/blob/main/PCB/Images/SindenPS-PS1V2.png)
+
+[PCB Gerber](https://github.com/th3drk0ne/sindenps/blob/main/PCB/Gerber/Gerber_Sinden-PS1-Adapter-v2-Rev-1.1_PCB_Sinden-PS1-Adapter-v2-Rev-1.1_2026-02-21.zip?raw=true)\
+PCB Thickness: 1 mm
+
+BOM:\
+Arduino Nano V3.0 Supermini\
+<img width="320" height="384" alt="image" src="https://github.com/user-attachments/assets/365c04d9-125d-480d-bc4f-a3ffe65666b9" />
+
+PCB Audio Connector PJ-320A 4-pin DIP\
+<img width="350" height="335" alt="image" src="https://github.com/user-attachments/assets/6a195137-f549-4964-aaf4-f92110fa6f08" />
+
+PS2 Male 90 degree Connector\
+<img width="432" height="308" alt="image" src="https://github.com/th3drk0ne/sindenps/blob/main/PCB/Images/PS2-connector.png" />
+
+
+---
+### SindenPS PS2 Hat v2
+![SindenPS-PS2HatV2](https://github.com/th3drk0ne/sindenps/blob/main/PCB/Images/SindenPS-PS2HatV2.png)
+
+[PCB Gerber](https://github.com/th3drk0ne/sindenps/blob/main/PCB/Gerber/Gerber_Sinden-Pi-PS2-Hat-v2_Sinden-Pi-PS2-Hat-v2_2026-02-21.zip?raw=true)\
+PCB Thickness: 1.6 mm
+
+BOM:\
+Arduino Pro Micro 16Mhz 5V (Do not use USB C clones)\
+<img width="276" height="277" alt="image" src="https://github.com/user-attachments/assets/4b9adc97-2b6e-4fe7-a659-b99280c23d17" />
+
+40 Pin 2.54mm 2x20 GPIO Female Header\
+<img width="400" height="304" alt="image" src="https://github.com/user-attachments/assets/d42908a0-ca61-4c23-be2b-f917ab34b2e1" />
+
+PCB Audio Connector PJ-320A 4-pin DIP\
+<img width="350" height="335" alt="image" src="https://github.com/user-attachments/assets/6a195137-f549-4964-aaf4-f92110fa6f08" />
+
+---
+### Sinden PS2 PiZero2W Hat
+![SindenPS-PS2HatPiZero2W](https://github.com/th3drk0ne/sindenps/blob/main/PCB/Images/SindenPS-PS2HatPiZero2W.png)
+
+[PCB Gerber](https://github.com/th3drk0ne/sindenps/blob/main/PCB/Gerber/Gerber_Sinden-PS2-PiZero2W-Hat_PCB_Sinden-PS2-PiZero2W-Hat_2026-02-21.zip?raw=true)\
+PCB Thickness: 1.2 mm
+
+BOM:\
+Arduino Pro Micro 16Mhz 5V (Do not use USB C clones)\
+<img width="276" height="277" alt="image" src="https://github.com/user-attachments/assets/4b9adc97-2b6e-4fe7-a659-b99280c23d17" />
+
+40 Pin 2.54mm 2x20 GPIO Female Header\
+<img width="400" height="304" alt="image" src="https://github.com/user-attachments/assets/d42908a0-ca61-4c23-be2b-f917ab34b2e1" />
+
+PCB Audio Connector PJ-320A 4-pin DIP\
+<img width="350" height="335" alt="image" src="https://github.com/user-attachments/assets/6a195137-f549-4964-aaf4-f92110fa6f08" />
+
+---
+[PCB Ordering Guide](https://github.com/th3drk0ne/sindenps/wiki/Order-PCB)
