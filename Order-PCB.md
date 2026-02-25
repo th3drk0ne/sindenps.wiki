@@ -16,7 +16,7 @@ If you’ve never ordered a PCB before, follow these steps:
 1. **Download the Gerber ZIP file**
    - This is usually named something like:
      ```
-     project-name-gerbers.zip
+     Gerber_Sinden-PS1-Adapter-v2-Rev-1.1_PCB_Sinden-PS1-Adapter-v2-Rev-1.1_2026-02-21.zip
      ```
    - ✅ Do **not** unzip the file
 
