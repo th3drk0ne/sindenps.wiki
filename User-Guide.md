@@ -130,8 +130,10 @@ I have created some easily reproducible hats and adapters for G-Con2 and G-Con45
 PCB Thickness: 1 mm
 
 BOM:\
-PCB Audio Connector PJ-320A\
-PS2 Male 90degree Connector\
+PCB Audio Connector PJ-320A 4-pin DIP\
+<img width="350" height="335" alt="image" src="https://github.com/user-attachments/assets/6a195137-f549-4964-aaf4-f92110fa6f08" />
+
+PS2 Male 90 degree Connector\
 <img width="432" height="308" alt="image" src="https://github.com/th3drk0ne/sindenps/blob/main/PCB/Images/PS2-connector.png" />
 
 
@@ -142,12 +144,20 @@ PS2 Male 90degree Connector\
 [PCB Gerber](https://github.com/th3drk0ne/sindenps/blob/main/PCB/Gerber/Gerber_Sinden-Pi-PS2-Hat-v2_Sinden-Pi-PS2-Hat-v2_2026-02-21.zip?raw=true)\
 PCB Thickness: 1.6 mm
 
+BOM:\
+PCB Audio Connector PJ-320A 4-pin DIP\
+<img width="350" height="335" alt="image" src="https://github.com/user-attachments/assets/6a195137-f549-4964-aaf4-f92110fa6f08" />
+
 ---
 ### Sinden PS2 PiZero2W Hat
 ![SindenPS-PS2HatPiZero2W](https://github.com/th3drk0ne/sindenps/blob/main/PCB/Images/SindenPS-PS2HatPiZero2W.png)
 
 [PCB Gerber](https://github.com/th3drk0ne/sindenps/blob/main/PCB/Gerber/Gerber_Sinden-PS2-PiZero2W-Hat_PCB_Sinden-PS2-PiZero2W-Hat_2026-02-21.zip?raw=true)\
 PCB Thickness: 1.2 mm
+
+BOM:\
+PCB Audio Connector PJ-320A 4-pin DIP\
+<img width="350" height="335" alt="image" src="https://github.com/user-attachments/assets/6a195137-f549-4964-aaf4-f92110fa6f08" />
 
 ---
 [PCB Ordering Guide](https://github.com/th3drk0ne/sindenps/wiki/Order-PCB)
