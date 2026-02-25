@@ -130,6 +130,9 @@ I have created some easily reproducible hats and adapters for G-Con2 and G-Con45
 PCB Thickness: 1 mm
 
 BOM:\
+Arduino Nano V3.0 Supermini\
+<img width="320" height="384" alt="image" src="https://github.com/user-attachments/assets/365c04d9-125d-480d-bc4f-a3ffe65666b9" />
+
 PCB Audio Connector PJ-320A 4-pin DIP\
 <img width="350" height="335" alt="image" src="https://github.com/user-attachments/assets/6a195137-f549-4964-aaf4-f92110fa6f08" />
 
@@ -145,6 +148,12 @@ PS2 Male 90 degree Connector\
 PCB Thickness: 1.6 mm
 
 BOM:\
+Arduino Pro Micro 16Mhz 5V (Do not use USB C clones)\
+<img width="276" height="277" alt="image" src="https://github.com/user-attachments/assets/4b9adc97-2b6e-4fe7-a659-b99280c23d17" />
+
+40 Pin 2.54mm 2x20 GPIO Female Header\
+<img width="400" height="304" alt="image" src="https://github.com/user-attachments/assets/d42908a0-ca61-4c23-be2b-f917ab34b2e1" />
+
 PCB Audio Connector PJ-320A 4-pin DIP\
 <img width="350" height="335" alt="image" src="https://github.com/user-attachments/assets/6a195137-f549-4964-aaf4-f92110fa6f08" />
 
@@ -156,6 +165,12 @@ PCB Audio Connector PJ-320A 4-pin DIP\
 PCB Thickness: 1.2 mm
 
 BOM:\
+Arduino Pro Micro 16Mhz 5V (Do not use USB C clones)\
+<img width="276" height="277" alt="image" src="https://github.com/user-attachments/assets/4b9adc97-2b6e-4fe7-a659-b99280c23d17" />
+
+40 Pin 2.54mm 2x20 GPIO Female Header\
+<img width="400" height="304" alt="image" src="https://github.com/user-attachments/assets/d42908a0-ca61-4c23-be2b-f917ab34b2e1" />
+
 PCB Audio Connector PJ-320A 4-pin DIP\
 <img width="350" height="335" alt="image" src="https://github.com/user-attachments/assets/6a195137-f549-4964-aaf4-f92110fa6f08" />
 
