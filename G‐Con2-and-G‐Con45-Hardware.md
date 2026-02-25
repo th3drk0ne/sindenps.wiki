@@ -4,7 +4,7 @@
 ## 1. Existing Arduino Based PS1 and PS2 adapters
 SindenPS is fully compatible with all existing Arduino based adapters as it is based around the original OG Console Guides hardware instructions
 
-## 2. SindenPS PCB Based Adapters and PI Hats
+## 2. SindenPS PCB Based Adapters and Pi Hats
 
 I have created some easily reproducible hats and adapters for G-Con2 and G-Con45
 
