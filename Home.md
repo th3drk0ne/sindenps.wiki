@@ -86,7 +86,7 @@ Options include:
 
 **Profile Management**
 - Save and load named configuration profiles
-- Delete existing profiles 
+- Delete unused profiles 
 - Profiles are backed up during driver upgrades and can be restored 
 - Includes **pre‑configured profiles**:
    - Default
