@@ -12,7 +12,7 @@ The application provides a local web dashboard for managing the **Sinden Lightgu
 - **Frontend**: Single-page HTML/CSS/JavaScript (served statically)
 - **Transport**: JSON over HTTP
 - **Auth**: None (assumes trusted local network / device)
-- **Base URL**: `http://<host>:5000/`
+- **Base URL**: `http://<host>`
 
 All API endpoints are prefixed with `/api/` unless otherwise stated.
 
