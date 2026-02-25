@@ -37,7 +37,7 @@ BOM:\
 Arduino Pro Micro 16Mhz 5V (Do not use USB C clones)\
 <img width="276" height="277" alt="image" src="https://github.com/user-attachments/assets/4b9adc97-2b6e-4fe7-a659-b99280c23d17" />
 
-40 Pin 2.54mm 2x20 GPIO Female Header\
+40 Pin 2.54mm 2x20 GPIO Female Header (multiple height versions available adjust to your specific requirements)\
 <img width="400" height="304" alt="image" src="https://github.com/user-attachments/assets/d42908a0-ca61-4c23-be2b-f917ab34b2e1" />
 
 PCB Audio Connector PJ-320A 4-pin DIP\
@@ -54,7 +54,7 @@ BOM:\
 Arduino Pro Micro 16Mhz 5V (Do not use USB C clones)\
 <img width="276" height="277" alt="image" src="https://github.com/user-attachments/assets/4b9adc97-2b6e-4fe7-a659-b99280c23d17" />
 
-40 Pin 2.54mm 2x20 GPIO Female Header\
+40 Pin 2.54mm 2x20 GPIO Female Header (multiple height versions available adjust to your specific requirements) \
 <img width="400" height="304" alt="image" src="https://github.com/user-attachments/assets/d42908a0-ca61-4c23-be2b-f917ab34b2e1" />
 
 PCB Audio Connector PJ-320A 4-pin DIP\
