@@ -322,6 +322,3 @@ The following paths serve static assets used by the UI:
 
 ---
 
-## License / Ownership
-
-Internal project – SindenPS dashboard tooling.
