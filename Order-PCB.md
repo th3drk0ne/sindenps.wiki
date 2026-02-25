@@ -63,7 +63,7 @@ These settings work for most hobby and open‑source boards:
 | Setting | Recommended Value |
 |------|------------------|
 | Layers | 2 |
-| Thickness | PS2 Hat 1.6mm / PS1 Adapter 1mm /PS2 PiZero2W Hat 1.2mm|
+| Thickness | PS2 Hat 1.6mm / PS1 Adapter 1mm / PS2 PiZero2W Hat 1.2mm  |
 | Material | FR‑4 |
 | Copper Weight | 1 oz |
 | Surface Finish | HASL (Lead‑Free) or ENIG |
