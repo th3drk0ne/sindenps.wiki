@@ -26,7 +26,7 @@ BOM:\
 <img width="432" height="308" alt="image" src="https://github.com/th3drk0ne/sindenps/blob/main/PCB/Images/PS2-connector.png" />
 
 
-[3D Printable Case by RayneX](https://www.printables.com/model/1633436-sinden-ps1-adapter-shell-sindenps)/
+[3D Printable Case by RayneX](https://www.printables.com/model/1633436-sinden-ps1-adapter-shell-sindenps)\
 <img width="320" height="240" alt="image" src="https://github.com/user-attachments/assets/577016a4-9af6-4e25-b958-ba70881e5e1e" />
 
 
