@@ -1,5 +1,9 @@
 # SindenPS Pedal (Sewing Machine Pedal)
 
+<img width="50%" height="50%" alt="image" src="https://github.com/user-attachments/assets/04cca331-7bdc-4d18-bbe5-b32d9630714f" />
+
+
+
 This project describes how to build a simple **pedal input** for **SindenPS / GunCon-style hardware** using a **microswitch sewing machine pedal** (commonly sold on AliExpress) and a **3.5 mm audio plug**.
 
 The pedal acts as a **momentary switch**. When pressed, it **closes the circuit between the tip and sleeve** of the 3.5 mm connector, which the SindenPS hardware interprets as a pedal input.
@@ -43,6 +47,9 @@ The microswitch inside the pedal simply connects the two wires together when pre
 
 ## 3.5 mm Plug Wiring
 
+<img width="304" height="166" alt="image" src="https://github.com/user-attachments/assets/ad415501-e9ba-4662-874f-d24267baf642" />
+
+
 Only **two contacts are used**:
 
 | Plug Contact | Function |
@@ -55,11 +62,13 @@ Only **two contacts are used**:
 ---
 
 ## Wiring Diagram (Text)
-Microswitch (NO)
-[ COM ] --------- Tip (3.5mm)
+Microswitch (NO)\
+[ COM ] --------- Tip (3.5mm)\
 [ NO  ] --------- Sleeve (3.5mm)
+
 Pedal Pressed:
 Tip ───────── Sleeve  ✅ (closed)
+
 Pedal Released:
 Tip ──/ ───── Sleeve  ❌ (open)
 
