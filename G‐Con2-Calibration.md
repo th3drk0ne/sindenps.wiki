@@ -1,15 +1,15 @@
-# GunCon2/G-Con2 Calibration (PS2 via Arduino USB)
+# G-Con2 Calibration (PS2 via Arduino USB)
 
 This document explains how to calibrate a **GunCon 2** when it is emulated or presented to a **PlayStation 2 as a USB GunCon 2 device via Arduino**.
 
-⚠️ GunCon2/G-Con2 Calibration calibration on PS2 **does not behave like PS1 GunCon calibration**.  
+⚠️ G-Con2 Calibration calibration on PS2 **does not behave like PS1 GunCon calibration**.  
 It uses a **static crosshair** and specific button combinations that are not shown on screen.
 
 ---
 
 ## When Calibration Screen Appears
 
-When the PlayStation 2 detects the Arduino as a **GunCon 2 USB device**, the console will automatically display the **GunCon 2 calibration screen**.
+When the PlayStation 2 detects the Arduino as a **G-Con 2 USB device**, the console will automatically display the **G-Con 2 calibration screen**.
 
 At this point:
 - You should see a **static crosshair**
@@ -34,7 +34,7 @@ If you do **not** hear a gunshot, calibration will not work.
 
 ## Entering Calibration Mode
 
-GunCon 2 calibration is **not automatic**.
+G-Con 2 calibration is **not automatic**.
 
 To enable actual screen tracking:
 
@@ -83,7 +83,7 @@ This command forces calibration mode.
 
 Entering Calibration mode
 
-GunCon2/G-Con2 Calibration:\
+G-Con2 Calibration:\
 Point the lightgun at the center of the calibration screen and press the trigger\
 The log will say calibration complete, you can now press the side button to continue.
  
