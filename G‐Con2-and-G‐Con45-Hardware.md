@@ -29,6 +29,9 @@ BOM:\
 [3D Printable Case by RayneX](https://www.printables.com/model/1633436-sinden-ps1-adapter-shell-sindenps)\
 <img width="320" height="240" alt="image" src="https://github.com/user-attachments/assets/577016a4-9af6-4e25-b958-ba70881e5e1e" />
 
+[3D Printable Case - Remix of RayneX's case with a relief Logo for MJF printing](https://www.printables.com/model/1645558-remix-sinden-ps1-adapter-shell-sindenps)\
+<img width="300" height="300" alt="image" src="https://github.com/user-attachments/assets/dd5848b6-0b61-429b-9fa4-5ff0e29b123e" />
+
 
 ---
 ### SindenPS PS2 Hat v2
