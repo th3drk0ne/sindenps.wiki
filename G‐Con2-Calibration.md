@@ -39,7 +39,7 @@ G-Con 2 calibration is **not automatic**.
 To enable actual screen tracking:
 
 1. **Hold D‑Pad DOWN for 3 seconds**
-2. Then **press the trigger**
+2. While still holding down **press the trigger**
 
 This enables live tracking mode.
 
