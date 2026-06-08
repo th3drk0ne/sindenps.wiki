@@ -1,10 +1,12 @@
 ****Note of warning on Arduino Pro Micro controllers****
 ****There are varying levels of quality out there so if it fails to program and you get an error like this****
-****Only works with the Micro USB version do not buy the USB C version as that 100% will not work****
+
 <img width="368" height="149" alt="image" src="https://github.com/user-attachments/assets/173853db-4897-4fe8-8473-f393ac830454" />
 
 This unfortunately means the controller you are trying to program is not compatible with the precompiled hex file. 
 This GunCon2 hex file uses a specific implementation of the LUFA library which expects certain pull up resistors to be consistent.
+
+****firmware only works with the Micro USB version do not buy the USB C version as that 100% will not work with the usb error above****
 
 [Known Working Controller](https://www.aliexpress.com/item/1005006742987619.html?spm=a2g0o.order_list.order_list_main.4.252f18022VToUW)
 
