@@ -6,7 +6,7 @@
 This unfortunately means the controller you are trying to program is not compatible with the precompiled hex file. 
 This GunCon2 hex file uses a specific implementation of the LUFA library which expects certain pull up resistors to be consistent.
 
-****firmware only works with the Micro USB version do not buy the USB C version as that 100% will not work with the usb error above****
+****Firmware only works with the Micro USB version do not buy the USB C version as that 100% will not work with the usb error above****
 
 [Known Working Controller](https://www.aliexpress.com/item/1005006742987619.html?spm=a2g0o.order_list.order_list_main.4.252f18022VToUW)
 
