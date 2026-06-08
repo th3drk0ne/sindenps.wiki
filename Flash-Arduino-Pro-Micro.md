@@ -1,4 +1,4 @@
-`
+```powershell
 .\prog.ps1
 Using port: COM9
 Using bootloader port: COM10
