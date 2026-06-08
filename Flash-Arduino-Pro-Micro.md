@@ -1,4 +1,5 @@
-`PS C:\guncon2-flash> .\prog.ps1
+`
+.\prog.ps1
 Using port: COM9
 Using bootloader port: COM10
 
@@ -65,4 +66,5 @@ avrdude done.  Thank you.
 
 Upload successful
 Device detected: GunCon2
-PS C:\guncon2-flash>`
+
+`
