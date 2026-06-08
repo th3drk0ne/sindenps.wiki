@@ -1,3 +1,8 @@
+Note of warning on Arduino Pro Micro controllers, there is varying levels of quality out there so if it fails to program and you get an error like this
+<img width="301" height="137" alt="image" src="https://github.com/user-attachments/assets/97ea77f1-4204-4877-bfd5-87cc74bc1318" />
+this means the controller you are trying to program is unfortunately not compatible with the precompiled hex file. this GunCon2 file uses a sepcific implementation of the LUFA library which expects certain pull up resistors to be consistent
+
+
 ```powershell
 .\prog.ps1
 Using port: COM9
