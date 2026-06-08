@@ -17,7 +17,7 @@ Download the zip file here that contains the programming script [guncon2-flash](
 
 Extract the contents to a folder on your computer for this guide i will be using c:\guncon2-flash but the location is not important
 
-open PowerShell as adminsitrator
+Open PowerShell as administrator and browse to the folder you extracted the zip file to
 
 The files from this zip file will be blocked on your computer by default so run this command in the folder you extracted the files to unblock the files
 ```powershell
@@ -29,7 +29,7 @@ GCI -Recurse | Unblock-File
 if you get an error running the script like below this is normal and just requires you to change the execution policy in your laptop 
 <img width="933" height="101" alt="image" src="https://github.com/user-attachments/assets/b10dd737-bbd6-4ded-92a5-dee84735ed45" />
 
-This is done easily by running the following commnd
+This is done easily by running the following command
 
 ```powershell
 Set-Executionpolicy unrestricted
