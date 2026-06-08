@@ -8,7 +8,7 @@ This GunCon2 hex file uses a specific implementation of the LUFA library which e
 
 [Known Working Controller](https://www.aliexpress.com/item/1005006742987619.html?spm=a2g0o.order_list.order_list_main.4.252f18022VToUW)
 
-(Caveat on these, as they are still cheap controllers you can still expect some DOA/Incompatible controllers as they are cheap)
+(Caveat on these, as they are still cheap controllers you can still expect some DOA/Incompatible controllers)
 
 ***
 Download the zip file here that contains the programming script [guncon2-flash](https://github.com/th3drk0ne/sindenps/raw/refs/heads/main/PCB/guncon2-flash.zip)
