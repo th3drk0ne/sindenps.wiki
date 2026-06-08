@@ -1,10 +1,41 @@
-Note of warning on Arduino Pro Micro controllers, there is varying levels of quality out there so if it fails to program and you get an error like this
-<img width="301" height="137" alt="image" src="https://github.com/user-attachments/assets/97ea77f1-4204-4877-bfd5-87cc74bc1318" />
-this means the controller you are trying to program is unfortunately not compatible with the precompiled hex file. this GunCon2 file uses a sepcific implementation of the LUFA library which expects certain pull up resistors to be consistent
+****Note of warning on Arduino Pro Micro controllers****
+****There are varying levels of quality out there so if it fails to program and you get an error like this****
 
+<img width="368" height="149" alt="image" src="https://github.com/user-attachments/assets/173853db-4897-4fe8-8473-f393ac830454" />
+
+This unfortunately means the controller you are trying to program is not compatible with the precompiled hex file. 
+This GunCon2 hex file uses a specific implementation of the LUFA library which expects certain pull up resistors to be consistent.
+
+[Known Working Controller](https://www.aliexpress.com/item/1005006742987619.html?spm=a2g0o.order_list.order_list_main.4.252f18022VToUW)
+
+(Caveat on these, as they are still cheap controllers you can still expect some DOA/Incompatible controllers as they are cheap)
+
+***
+Download the zip file here that contains the programming script [guncon2-flash](https://github.com/th3drk0ne/sindenps/blob/main/PCB/guncon2-flash.zip)
+
+Extract the contents to a folder on your computer for this guide i will be using c:\guncon2-flash but the location is not important
+
+open PowerShell as adminsitrator
+
+The files from this zip file will be blocked on your computer by default so run this command in the folder you extracted the files to unblock the files
+```powershell
+GCI -Recurse | Unblock-File
+```
+
+<img width="280" height="41" alt="image" src="https://github.com/user-attachments/assets/3550d66b-6fe1-4b01-a74b-7170ba05daa6" />
+
+if you get an error running the script like below this is normal and just requires you to change the execution policy in your laptop 
+<img width="933" height="101" alt="image" src="https://github.com/user-attachments/assets/b10dd737-bbd6-4ded-92a5-dee84735ed45" />
+
+This is done easily by running the following commnd
 
 ```powershell
+Set-Executionpolicy unrestricted
+```
+```powershell
 .\prog.ps1
+```
+```powershell
 Using port: COM9
 Using bootloader port: COM10
 
@@ -71,5 +102,4 @@ avrdude done.  Thank you.
 
 Upload successful
 Device detected: GunCon2
-
-`
+```
