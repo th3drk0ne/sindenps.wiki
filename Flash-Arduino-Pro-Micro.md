@@ -1,3 +1,4 @@
+# Program Arduino Pro Micro - GunCon2 Firmware #
 ****Note of warning on Arduino Pro Micro controllers****
 
 ****There are varying levels of quality out there so if it fails to program and you get an error like this****
@@ -106,3 +107,13 @@ avrdude done.  Thank you.
 Upload successful
 Device detected: GunCon2
 ```
+
+
+# Program Arduino NANO V3.0 SuperMini - G-Con45 Firmware #
+
+<img width="281" height="47" alt="image" src="https://github.com/user-attachments/assets/9fa1b011-4d53-47b1-89fd-4b27b1d62a9a" />
+
+<img width="428" height="83" alt="image" src="https://github.com/user-attachments/assets/accf5007-813b-4853-ace4-7327a3a7a076" />
+
+<img width="342" height="398" alt="image" src="https://github.com/user-attachments/assets/4f3b69c5-ff64-4f2e-a978-61777af8c46d" />
+
