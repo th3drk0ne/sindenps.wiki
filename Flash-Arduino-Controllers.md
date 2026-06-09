@@ -1,4 +1,4 @@
-# Program Arduino Pro Micro - GunCon2 Firmware #
+# GunCon2 Firmware - Arduino Pro Micro  #
 ****Note of warning on Arduino Pro Micro controllers****
 
 ****There are varying levels of quality out there so if it fails to program and you get an error like this****
@@ -109,11 +109,18 @@ Device detected: GunCon2
 ```
 
 
-# Program Arduino NANO V3.0 SuperMini - G-Con45 Firmware #
+# G-Con45 Firmware - Arduino NANO V3.0 SuperMini #
 
-<img width="281" height="47" alt="image" src="https://github.com/user-attachments/assets/9fa1b011-4d53-47b1-89fd-4b27b1d62a9a" />
+Verify which port the Nano SuprerMini is presenting to on your system, most will show up as a CH340 serial device
 
-<img width="428" height="83" alt="image" src="https://github.com/user-attachments/assets/accf5007-813b-4853-ace4-7327a3a7a076" />
+Open the Arduino IDE and open the correct sketch for your region, this sketch can be found inthe driver package downloadable from the sinden site.
+set the port discovered earlier and change the bootloader to the 
 
-<img width="342" height="398" alt="image" src="https://github.com/user-attachments/assets/4f3b69c5-ff64-4f2e-a978-61777af8c46d" />
+<img width="281" height="47" alt="image" src="https://github.com/user-attachments/assets/9fa1b011-4d53-47b1-89fd-4b27b1d62a9a" />`
 
+Set the processor to old bootlaoder and set the com port discovered earlier
+<img width="342" height="398" alt="image" src="https://github.com/user-attachments/assets/4f3b69c5-ff64-4f2e-a978-61777af8c46d" />`
+
+<img width="428" height="83" alt="image" src="https://github.com/user-attachments/assets/accf5007-813b-4853-ace4-7327a3a7a076" />`
+
+Press the Upload button on the top left of the ide to upload the sketch to the controller
