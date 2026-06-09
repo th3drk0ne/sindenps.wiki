@@ -12,7 +12,8 @@ This GunCon2 hex file uses a specific implementation of the LUFA library which e
 
 **Known Working Controllers**
 
-[SparkFun Pro Micro](https://www.digikey.com/en/products/detail/sparkfun-electronics/12640/5140825?so=99554280&content=productdetail_row&mkt_tok=MDI4LVNYSy01MDcAAAGiJQeX2E8e_QundUyVBNd5qu8QvW4mNaFlQiE7HI4hwo2Pl6HeLPhBgcrzeE7BlJPgEg5hGRn2M1dB_waM9iBXesJdnT9TxPJuXaNs3ciMqYg)`
+[SparkFun Pro Micro](https://www.digikey.com/en/products/detail/sparkfun-electronics/12640/5140825?so=99554280&content=productdetail_row&mkt_tok=MDI4LVNYSy01MDcAAAGiJQeX2E8e_QundUyVBNd5qu8QvW4mNaFlQiE7HI4hwo2Pl6HeLPhBgcrzeE7BlJPgEg5hGRn2M1dB_waM9iBXesJdnT9TxPJuXaNs3ciMqYg)
+
 [AliExpress Clone](https://www.aliexpress.com/item/1005006742987619.html?spm=a2g0o.order_list.order_list_main.4.252f18022VToUW)
 
 (Caveat on these, as they are still cheap controllers you can still expect some DOA/Incompatible controllers)
