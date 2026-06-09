@@ -118,7 +118,7 @@ set the port discovered earlier and change the bootloader to the
 
 <img width="281" height="47" alt="image" src="https://github.com/user-attachments/assets/9fa1b011-4d53-47b1-89fd-4b27b1d62a9a" />`
 
-Set the processor to old bootlaoder and set the com port discovered earlier
+Set the processor to old bootloader and set the com port discovered earlier
 <img width="342" height="398" alt="image" src="https://github.com/user-attachments/assets/4f3b69c5-ff64-4f2e-a978-61777af8c46d" />`
 
 <img width="428" height="83" alt="image" src="https://github.com/user-attachments/assets/accf5007-813b-4853-ace4-7327a3a7a076" />`
