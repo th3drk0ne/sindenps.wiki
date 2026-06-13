@@ -19,7 +19,7 @@ This GunCon2 hex file uses a specific implementation of the LUFA library which e
 (Caveat on Clones, as they are cheap controllers you can still expect some DOA/Incompatible controllers, buy multiples)
 
 ***
-Download the zip file here that contains the programming script [guncon2-flash](https://github.com/th3drk0ne/sindenps/raw/refs/heads/main/PCB/guncon2-flash.zip)
+Download the zip file here that contains the programming script [guncon2-flash](https://github.com/th3drk0ne/sindenps/raw/refs/heads/main/Firmware/PS2/guncon2-flash.zip)
 
 Extract the contents to a folder on your computer for this guide i will be using c:\guncon2-flash but the location is not important
 
