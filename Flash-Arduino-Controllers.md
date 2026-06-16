@@ -115,7 +115,7 @@ Device detected: GunCon2
 
 # G-Con45 Firmware - Arduino NANO V3.0 SuperMini #
 
-### From Arduio IDE
+### From Arduino IDE
 
 Verify which port the Nano SuprerMini is presenting to on your system, most will show up as a CH340 serial device
 
@@ -132,9 +132,12 @@ Set the processor to old bootloader and set the com port discovered earlier
 Press the Upload button on the top left of the ide to upload the sketch to the controller
 
 ### From SindenPS directly
-Alternatively the SindenPS G-Con45 Adapter can be falshed directly form the Raspberry Pi
+Alternatively the SindenPS G-Con45 Adapter can be falshed directly form the Raspberry Pi\
+(This currently only works for Arduino Nano controllers using the old bootloader)
 
 [Flash G-Con45 Firmware](https://github.com/th3drk0ne/sindenps/wiki/User-Guide#12-flash-g-con45-firmware)
+
+
 
 
 
