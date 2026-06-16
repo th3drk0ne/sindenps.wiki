@@ -92,11 +92,32 @@ Logs update automatically while visible.
 
 ---
 
-### 10. Update the Driver (Optional)
+### 10. Update the Platform (SindenPS Platform)
+
+1. Go to **Services → SindenPS Platform**
+2. Click **Check**
+3. If an update is available, click **Update**
+
+The system will:
+- Download and install updates
+- Restart the dashboard automatically
+
+**Status:**
+- `Updating…` → update in progress  
+- `Up to date` → system is current  
+- `Update available (x → y)` → newer version available  
+
+> ⚠️ The dashboard will briefly disconnect during restart
+
+---
+
+### 11. Update the Driver (Optional)
+
 1. Go to **Services → Driver Update**
 2. Choose a channel:
    - `latest` (recommended)
-   - `previous`, `beta`, `psiloc`, `ubuntu`
+   - `previous`
+   - `beta`
 3. Click **Check**
 4. Click **Update Now**
 
@@ -104,12 +125,40 @@ The system will update and restart services automatically.
 
 ---
 
-### 11. Reboot / Shutdown
+### 12. Flash G-Con45 Firmware
+
+1. Go to **Services → SindenPS G-Con45 Adapter Firmware**
+2. Select:
+   - Firmware file  
+   - Port (auto-detected)
+3. Click **Flash Firmware**
+
+**Tips:**
+- Ensure the adapter is connected before loading the page  
+- If no ports appear, reconnect the device or reload the page  
+
+---
+
+### 13. View Logs (Troubleshooting)
+
+- **Lightgun Log tab** – live driver output  
+- **Services → Show Logs** – systemd service logs  
+- **Driver Update → Show Logs**  
+- **Platform Update → Show Logs**  
+- **Firmware Flash → Show Logs**
+
+Logs update automatically while visible.
+
+---
+
+### 14. Reboot / Shutdown
+
 From the **Services** tab:
-- **Reboot OS** – restarts the system
-- **Shutdown OS** – powers off safely
+- **Reboot OS** – restarts the system  
+- **Shutdown OS** – powers off safely  
 
 You’ll be asked to confirm before shutdown.
 
-✅ That’s it — your SindenPS system is ready to use.
+---
 
+✅ That’s it — your SindenPS system is ready to use.
