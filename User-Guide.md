@@ -129,13 +129,14 @@ The system will update and restart services automatically.
 
 1. Go to **Services → SindenPS G-Con45 Adapter Firmware**
 2. Select:
-   - Firmware file  
-   - Port (auto-detected)
+   - Firmware file from prepopulated drop down menu 
+   - Port (ttyGCON45S_0[Player 1] or ttyGCON45S_1[Player 2])
 3. Click **Flash Firmware**
 
 **Tips:**
 - Ensure the adapter is connected before loading the page  
-- If no ports appear, reconnect the device or reload the page  
+- If no ports appear, reconnect the device or reload the page
+- Additional precompiled hex files can be copied to /home/sinden/Firmware 
 
 ---
 
