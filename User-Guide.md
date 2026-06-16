@@ -138,6 +138,8 @@ The system will update and restart services automatically.
 - If no ports appear, reconnect the device or reload the page
 - Additional precompiled hex files can be copied to /home/sinden/Firmware 
 
+> ⚠️ The lightgun.service will be stopped during the flashing process
+
 ---
 
 ### 13. View Logs (Troubleshooting)
