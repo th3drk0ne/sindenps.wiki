@@ -2,7 +2,7 @@
 
 This document describes the HTTP APIs exposed by the Flask backend (`app.py`) and how they are used by the web frontend (`index.html`).
 
-The application provides a local web dashboard for managing the **Sinden Lightgun** services, configuration, profiles, backups, logs, and software updates.
+The application provides a local web dashboard for managing the **Sinden Lightgun** services, configuration, profiles, backups, logs, firmware, and software updates.
 
 ---
 
@@ -21,23 +21,36 @@ All API endpoints are prefixed with `/api/` unless otherwise stated.
 ## Health & Status
 
 ### `GET /healthz`
+
 Simple health check endpoint.
 
-**Response**
 ```json
 { "ok": true }
 ```
 
 ---
 
+## Version API
+
+### `GET /api/version`
+
+Returns installed SindenPS platform version.
+
+```json
+{
+  "ok": true,
+  "sindenps_version": "1.2.3"
+}
+```
+
+---
+
 ## Service Management APIs
 
-These endpoints control and inspect systemd services related to the lightgun.
-
 ### `GET /api/services`
+
 Returns the current status of managed services.
 
-**Response**
 ```json
 {
   "lightgun.service": "active",
@@ -45,19 +58,15 @@ Returns the current status of managed services.
 }
 ```
 
-Used by the UI to:
-- Display service status
-- Drive the online/offline mode indicator
-
 ---
 
 ### `POST /api/service/<service>/<action>`
+
 Start, stop, or restart a service.
 
 - **service**: `lightgun.service` | `lightgun-monitor.service`
 - **action**: `start` | `stop` | `restart`
 
-**Response**
 ```json
 {
   "success": true,
@@ -68,11 +77,13 @@ Start, stop, or restart a service.
 ---
 
 ### `GET /api/logs/<service>`
+
 Returns `systemctl status` output for the given service.
 
-**Response**
 ```json
-{ "logs": "<systemd output>" }
+{
+  "logs": "<systemd output>"
+}
 ```
 
 ---
@@ -80,122 +91,104 @@ Returns `systemctl status` output for the given service.
 ## Platform Detection
 
 ### `GET /api/platform`
+
 Reports the currently active platform mode.
 
 - Determined from `/run/lightgun/sinden_mode`
-- Falls back to `ps2` if unavailable
 
-**Response**
 ```json
-{ "ok": true, "platform": "ps2" }
+{
+  "ok": true,
+  "platform": "ps1 | ps2"
+}
 ```
-
-Used by the frontend to:
-- Switch UI theme (PS1 red / PS2 blue)
-- Display the correct mode icon
 
 ---
 
 ## System Power Actions
 
 ### `POST /api/system/<action>`
+
 Performs a system power action via `systemctl`.
 
-- **action**: `reboot` | `shutdown`
+- `reboot`
+- `shutdown`
 
-**Response**
 ```json
 { "ok": true }
 ```
-
-> Note: The response may not be delivered if the system shuts down immediately.
 
 ---
 
 ## Sinden Log Access
 
 ### `GET /api/sinden-log`
+
 Returns the contents of the Sinden Lightgun runtime log file.
 
-**Response**
 ```json
-{ "logs": "<log file contents>" }
+{
+  "logs": "<log file contents>"
+}
 ```
-
-Displayed in the **Lightgun Log** tab.
 
 ---
 
 ## Configuration APIs
 
-These endpoints manage the XML configuration files for PS1 and PS2 modes.
-
 ### `GET /api/config?platform=<ps1|ps2>&profile=<name>`
-Loads the active or profile configuration.
 
-**Query Parameters**
-- `platform` (optional): `ps1` or `ps2`
-- `profile` (optional): profile name (loads from `profiles/` instead of live file)
-
-**Response**
 ```json
 {
   "ok": true,
   "platform": "ps2",
   "path": "/path/to/LightgunMono.exe.config",
-  "player1": [ { "key": "SerialPort", "value": "..." } ],
-  "player2": [ { "key": "SerialPort", "value": "..." } ],
-  "player1Groups": [ { "name": "Device & Ports", "items": [...] } ],
-  "player2Groups": [ { "name": "Device & Ports", "items": [...] } ],
+  "player1": [],
+  "player2": [],
+  "player1Groups": [],
+  "player2Groups": [],
   "source": "live",
   "profile": ""
 }
 ```
 
-The grouped data is used to render structured forms in the UI.
-
 ---
 
 ### `POST /api/config/save`
-Saves configuration changes **in-place**, strictly preserving XML layout, comments, and order.
 
-**Request Body**
 ```json
 {
   "platform": "ps2",
-  "player1": [ { "key": "SerialPort", "value": "..." } ],
-  "player2": [ { "key": "SerialPort", "value": "..." } ]
+  "player1": [],
+  "player2": []
 }
 ```
 
-**Response**
 ```json
 {
   "ok": true,
   "platform": "ps2",
   "path": "...",
-  "backup": ".../backups/LightgunMono.exe.config.TIMESTAMP.bak"
+  "backup": ".../backups/file.TIMESTAMP.bak"
 }
 ```
-
-A byte-for-byte backup is created automatically before changes are applied.
 
 ---
 
 ## Profile Management APIs
 
-Profiles are stored as full copies of configuration files.
-
 ### `GET /api/config/profiles?platform=<ps1|ps2>`
-Lists available profiles.
 
-**Response**
 ```json
 {
   "ok": true,
   "platform": "ps2",
   "profiles": [
-    { "name": "default", "path": "...", "mtime": 1700000000 }
+    {
+      "name": "default",
+      "path": "...",
+      "mtime": 1700000000
+    }
   ]
 }
 ```
@@ -203,23 +196,25 @@ Lists available profiles.
 ---
 
 ### `POST /api/config/profile/save`
-Saves the current live configuration as a named profile.
 
-**Request Body**
 ```json
-{ "platform": "ps2", "name": "myprofile", "overwrite": false }
+{
+  "platform": "ps2",
+  "name": "myprofile",
+  "overwrite": false
+}
 ```
 
 ---
 
 ### `POST /api/config/profile/load`
-Overwrites the live configuration with the selected profile.
 
-A safety backup of the live file is created automatically.
+Overwrites the live configuration with the selected profile.
 
 ---
 
 ### `POST /api/config/profile/delete`
+
 Deletes a saved profile.
 
 ---
@@ -227,15 +222,17 @@ Deletes a saved profile.
 ## Backup & Restore APIs
 
 ### `GET /api/config/backups?platform=<ps1|ps2>`
-Lists automatic and manual backups.
 
-**Response**
 ```json
 {
   "ok": true,
   "platform": "ps2",
   "backups": [
-    { "name": "LightgunMono.exe.config.20240225-101010.bak", "mtime": 1700000000, "size": 12345 }
+    {
+      "name": "LightgunMono.exe.config.TIMESTAMP.bak",
+      "mtime": 1700000000,
+      "size": 12345
+    }
   ]
 }
 ```
@@ -243,56 +240,162 @@ Lists automatic and manual backups.
 ---
 
 ### `POST /api/config/backup/restore`
-Restores a selected backup file to the live configuration.
 
-**Request Body**
 ```json
-{ "platform": "ps2", "filename": "LightgunMono.exe.config.20240225-101010.bak" }
+{
+  "platform": "ps2",
+  "filename": "backupfile.bak"
+}
 ```
-
-A safety backup of the current live config is created before restore.
 
 ---
 
-## Software Update APIs
-
-These endpoints wrap a privileged update script.
+## Software Update APIs (Driver Updates)
 
 ### `GET /api/update/status`
-Returns the current update state and installed channel.
+
+Returns current update state.
 
 ---
 
 ### `GET /api/update/check?channel=<name>`
-Prepares the selected update channel.
 
 Supported channels:
+
 - `latest`
 - `previous`
 - `beta`
-- `psiloc`
 - `ubuntu`
 
 ---
 
 ### `POST /api/update/apply`
-Runs the update script for the selected channel.
 
-**Request Body**
 ```json
-{ "channel": "latest" }
+{
+  "channel": "latest"
+}
 ```
 
 ---
 
 ### `GET /api/update/logs`
-Returns update logs (from file or in-memory buffer).
+
+Returns update logs.
+
+---
+
+## SindenPS Platform Update APIs
+
+### `GET /api/sindenps/status`
+
+```json
+{
+  "ok": true,
+  "running": false
+}
+```
+
+---
+
+### `POST /api/sindenps/update`
+
+```json
+{
+  "ok": true
+}
+```
+
+**Error**
+```json
+{
+  "ok": false,
+  "error": "Update already running"
+}
+```
+
+---
+
+### `GET /api/sindenps/logs`
+
+```json
+{
+  "logs": "<platform update log>"
+}
+```
+
+---
+
+## Firmware Management APIs
+
+### `GET /api/firmware/status`
+
+```json
+{
+  "ok": true,
+  "state": "idle",
+  "message": "",
+  "port": "",
+  "file": "",
+  "baud": "57600",
+  "last_result": ""
+}
+```
+
+---
+
+### `GET /api/firmware/logs`
+
+```json
+{
+  "logs": "<flash output log>"
+}
+```
+
+---
+
+### `GET /api/firmware/list`
+
+```json
+{
+  "ok": true,
+  "files": [
+    "firmware_v1.hex",
+    "firmware_v2.hex"
+  ]
+}
+```
+
+---
+
+### `GET /api/firmware/ports`
+
+```json
+{
+  "ok": true,
+  "ports": [
+    "/dev/ttyGCON45-1"
+  ]
+}
+```
+
+---
+
+### `POST /api/firmware/flash`
+
+```json
+{
+  "filename": "firmware.hex",
+  "port": "/dev/ttyGCON45-1"
+}
+```
+
+**Errors**
+- `409` — Flash already running
 
 ---
 
 ## Static Assets
-
-The following paths serve static assets used by the UI:
 
 - `/logo.png`
 - `/ps1.png`
@@ -305,20 +408,21 @@ The following paths serve static assets used by the UI:
 
 ## Frontend Integration Notes
 
-- All UI actions use `fetch()` with JSON payloads
-- Polling is used for:
+- Uses `fetch()` with JSON
+- Polling used for:
   - Service status
   - Logs
-  - Platform/mode detection
-- No client-side routing; visibility is controlled by tab switching
+  - Platform detection
+  - Updates
+  - Firmware
 
 ---
 
 ## Security Notes
 
-- APIs execute privileged system actions (`systemctl`, file writes)
-- Intended for **local, trusted environments only**
-- Should not be exposed directly to untrusted networks
+- Executes privileged system actions (`systemctl`, file writes, firmware flashing)
+- Intended for **local trusted environments only**
+- **Do not expose externally**
 
 ---
-
+``
