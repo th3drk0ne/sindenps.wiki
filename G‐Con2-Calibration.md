@@ -32,7 +32,7 @@ If you do **not** hear a gunshot, calibration will not work.
 
 ---
 
-## Entering Calibration Mode
+## Entering Calibration Mode (G-Con-2 Calibration Screen on PS2)
 
 G-Con 2 calibration is **not automatic**.
 
@@ -69,7 +69,7 @@ No further action is required.
 
 ---
 
-## Performing Calibration (Manual)
+## Performing Calibration (Sinden Lightgun Global Calibration)
 
 If calibration is required:
 
@@ -77,6 +77,7 @@ If calibration is required:
 2. **Press LEFT on the D‑Pad**
 
 This command forces calibration mode.
+you can monitor the output from the Sinden Lightgun Driver log on the dashboard
 
 ### What you should see:
 - On the **dashboard / Lightgun log**, a message appears:
