@@ -12,6 +12,8 @@ From a phone, tablet, or PC on the same network, open a browser and go to:
  
 **<http://sindenps.local>**
 
+(On some older Android devices you my need to use <http://sindenps.home>
+
 ### 3. Check Status (Top Bar)
 At the top of the page you’ll see:
 - **Logo + Mode Icon**
