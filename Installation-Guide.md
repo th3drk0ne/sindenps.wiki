@@ -48,6 +48,8 @@ VERSION=latest sudo -E bash -c "$(wget -qO- "https://raw.githubusercontent.com/t
 ![alt](https://github.com/th3drk0ne/sindenps/blob/main/Media/Images/12.png)
 
 When successfully deployed you will be able to access the management page here\
-<http://sindenps.local> (On some older Android devices you may need to use <http://sindenps.home>)
+**<http://sindenps.local>** 
+
+(On some older Android devices you may need to use <http://sindenps.home>)
 
 ![alt](https://github.com/th3drk0ne/sindenps/blob/main/Media/Images/13.png)
