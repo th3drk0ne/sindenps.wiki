@@ -14,15 +14,33 @@ From a phone, tablet, or PC on the same network, open a browser and go to:
 
 (On some older Android devices you my need to use <http://sindenps.home>
 
-### 3. Check Status (Top Bar)
-At the top of the page you’ll see:
-- **Logo + Mode Icon**
-  - PS1 mode = <img src="https://github.com/th3drk0ne/sindenps/blob/main/Linux/opt/lightgun-dashboard/ps1.png" width=10% height=10% align="bottom"> 
-  - PS2 mode = <img src="https://github.com/th3drk0ne/sindenps/blob/main/Linux/opt/lightgun-dashboard/ps2.png" width=10% height=10% align="bottom">
-  - Service starting / Mode not detected = <img src="https://github.com/th3drk0ne/sindenps/blob/main/Linux/opt/lightgun-dashboard/load.png" width=10% height=10% align="bottom"> 
-  - lightgun service not running = <img src="https://github.com/th3drk0ne/sindenps/blob/main/Linux/opt/lightgun-dashboard/offline.png" width=10% height=10% align="bottom"> 
+---
 
-If the icon shows <img src="https://github.com/th3drk0ne/sindenps/blob/main/Linux/opt/lightgun-dashboard/offline.png" width=8% height=8% align="bottom">, go to the **Services** tab and start the service.
+### 3. Check Dashboard Status
+
+At the top of the page you'll see:
+
+- SindenPS logo
+- Current platform indicator
+- Region indicator (PAL / NTSC / Analog / DHT)
+- Dual adapter indicators when two adapters are connected
+- Real-time status updates
+
+Status indicators:
+
+| Indicator | Meaning |
+|------------|------------|
+| G-con45/Guncon | PlayStation 1 mode detected |
+| G-con2/Guncon2 | PlayStation 2 mode detected |
+| Loading | Adapter detection/configuration in progress |
+| Offline/Game Over | lightgun.service not running | go to the **Services** tab and start the service.
+
+The dashboard colour theme changes automatically:
+
+- Red = Namco G-Con45/Guncon
+- Blue = Namco G-con2/Guncon2
+- Yellow = Konami Hyper Blaster/Justifier
+- Green = Sony Analog
 
 ---
 
@@ -73,6 +91,26 @@ Profiles let you quickly switch between setups.
 2. Click **Activate Profile**
 3. The system backs up the current config and restarts automatically
 
+**Delete a profile**
+1. Select the profile
+2. Click Delete Profile
+3. Confirm removal
+
+Profile deletion cannot be undone.
+
+**Restore a profile**
+The restore system displays:
+
+- Timestamp
+- Backup file name
+- Backup size
+
+Selecting Restore automatically:
+
+1. Restores the configuration
+2. Creates a safety backup
+3. Restarts lightgun.service
+
 ---
 
 ### 8. Restore a Backup (If Something Goes Wrong)
@@ -94,22 +132,28 @@ Logs update automatically while visible.
 
 ---
 
-### 10. Update the Platform (SindenPS Platform)
+### 10. SindenPS Platform Updates
 
-1. Go to **Services → SindenPS Platform**
-2. Click **Check**
-3. If an update is available, click **Update**
+The dashboard automatically checks GitHub for newer SindenPS releases.
 
-The system will:
-- Download and install updates
-- Restart the dashboard automatically
+If a newer version exists:
 
-**Status:**
-- `Updating…` → update in progress  
-- `Up to date` → system is current  
-- `Update available (x → y)` → newer version available  
+- An update banner appears at the top of the page
+- Current and available versions are displayed
 
-> ⚠️ The dashboard will briefly disconnect during restart
+Updating:
+
+1. Open Services
+2. Locate SindenPS Platform
+3. Click Update Now
+
+During updates:
+
+- Buttons become disabled
+- Status changes to Updating...
+- Progress can be viewed using Show Logs
+
+Once complete the dashboard returns to normal operation.
 
 ---
 
@@ -127,24 +171,48 @@ The system will update and restart services automatically.
 
 ---
 
-### 12. Flash G-Con45 Firmware
+### 12. Flash Adapter Firmware
 
-1. Go to **Services → SindenPS G-Con45 Adapter Firmware**
-2. Select:
-   - Firmware file from prepopulated drop down menu 
-   - Port (ttyGCON45S_0[Player 1] or ttyGCON45S_1[Player 2])
-3. Click **Flash Firmware**
+1. Open Services
+2. Locate SindenPS Adapter Firmware
+3. Select a firmware image
+4. Select adapter port
+5. Select baud rate:
 
-**Tips:**
-- Ensure the adapter is connected before loading the page  
-- If no ports appear, reconnect the device or reload the page
-- Additional precompiled hex files can be copied to /home/sinden/Firmware 
+   - 57600 - Arduino Nano/Uno Clone based controllers with old bootloader
+   - 115200 - Official UNO Controller with new bootloader
 
-> ⚠️ The lightgun.service will be stopped during the flashing process
+6. Click Flash Firmware
+
+Supported firmware files are loaded automatically from:
+
+/home/sinden/Firmware
+
+Notes:
+
+- Files containing ".with_bootloader." are not supported
+- Firmware logs can be viewed using Show Logs
+- Adapter ports refresh automatically
+- Multiple adapters are supported
 
 ---
 
-### 13. View Logs (Troubleshooting)
+### 13. Connected Adapters
+
+The Services tab includes a Connected Adapters panel.
+
+For each adapter the dashboard shows:
+
+- Player number
+- Alias
+- Device path
+- Firmware type (PS1 mode)
+
+When two adapters are connected they are displayed separately.
+
+--
+
+### 14. View Logs (Troubleshooting)
 
 - **Lightgun Log tab** – live driver output  
 - **Services → Show Logs** – systemd service logs  
@@ -156,7 +224,7 @@ Logs update automatically while visible.
 
 ---
 
-### 14. Reboot / Shutdown
+### 15. Reboot / Shutdown
 
 From the **Services** tab:
 - **Reboot OS** – restarts the system  
@@ -165,5 +233,51 @@ From the **Services** tab:
 You’ll be asked to confirm before shutdown.
 
 ---
+
+### 16. Dashboard Icon Set
+
+You can change which icon style is used throughout the dashboard.
+
+Options:
+
+- PAL
+- USA
+
+To change:
+
+1. Open Services
+2. Locate Dashboard Icon Set
+3. Select PAL or USA
+
+Changes apply immediately.
+
+---
+### 17. Logs & Troubleshooting
+
+Available logs:
+
+- Lightgun Log
+- lightgun.service logs
+- lightgun-monitor.service logs
+- Driver Update logs
+- Firmware Flash logs
+- Platform Update logs
+
+All logs update automatically while visible.
+
+---
+
+### 18. System Temperature
+
+The Services tab displays current Raspberry Pi CPU temperature.
+
+Temperature states:
+
+- Normal
+- Warm
+- Hot
+
+This updates automatically every few seconds.
+
 
 ✅ That’s it — your SindenPS system is ready to use.
