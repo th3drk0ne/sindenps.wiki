@@ -1,6 +1,8 @@
 # SindenPS Web Dashboard API Reference #
----
 
+This document describes the HTTP APIs exposed by the Flask backend (`app.py`) and consumed by the SindenPS Dashboard frontend (`index.html`). The dashboard provides local management of lightgun services, configuration, profiles, backups, firmware, updates and system operations.
+
+---
 
 ## Overview
 
