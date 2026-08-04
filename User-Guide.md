@@ -236,7 +236,7 @@ You’ll be asked to confirm before shutdown.
 
 ---
 
-### 16. Dashboard Icon Set
+### 16. Icon Set
 
 You can change which icon style is used throughout the dashboard.
 
