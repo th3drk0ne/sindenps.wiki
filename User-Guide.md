@@ -33,7 +33,7 @@ Status indicators:
 | G-con45/Guncon | PlayStation 1 mode detected |
 | G-con2/Guncon2 | PlayStation 2 mode detected |
 | Loading | Adapter detection/configuration in progress |
-| Offline/Game Over | lightgun.service not running | go to the **Services** tab and start the service.
+| Offline/Game Over | lightgun.service not running | go to the **Service Menu** tab and start the service.
 
 The dashboard colour theme changes automatically:
 
@@ -45,7 +45,7 @@ The dashboard colour theme changes automatically:
 ---
 
 ### 4. Start the Lightgun Service
-1. Open the **Services** tab
+1. Open the **Service Menu** tab
 2. Find `lightgun.service`
 3. Click **Start**
 4. Wait a few seconds until the status shows `active`
@@ -226,7 +226,7 @@ Logs update automatically while visible.
 
 ### 15. Reboot / Shutdown
 
-From the **Services** tab:
+From the **Service Menu** tab:
 - **Reboot OS** – restarts the system  
 - **Shutdown OS** – powers off safely  
 
