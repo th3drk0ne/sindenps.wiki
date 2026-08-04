@@ -125,7 +125,7 @@ A safety backup of the current file is always created before restoring.
 
 ### 9. View Logs (Troubleshooting)
 - **Lightgun Log tab**: live driver output
-- **Services tab → Show Logs**: systemd service logs
+- **Service Menu tab → Show Logs**: systemd service logs
 - **Driver Update → Show Logs**: update script output
 
 Logs update automatically while visible.
@@ -199,7 +199,7 @@ Notes:
 
 ### 13. Connected Adapters
 
-The Services tab includes a Connected Adapters panel.
+The Service Menu tab includes a Connected Adapters panel.
 
 For each adapter the dashboard shows:
 
@@ -269,7 +269,7 @@ All logs update automatically while visible.
 
 ### 18. System Temperature
 
-The Services tab displays current Raspberry Pi CPU temperature.
+The Service Menu tab displays current Raspberry Pi CPU temperature.
 
 Temperature states:
 
