@@ -290,6 +290,12 @@ Supported hardware:
 
 Raspberry Pi 5 systems use native firmware-controlled fan support and do not require the SindenPS PWM fan service.
 
+Recommended Fan for Pi 4B:
+
+<img width="160" height="160" alt="image" src="https://github.com/user-attachments/assets/67dbe0f9-ed56-4bc1-8e9a-ea49801952ef" />
+
+[Waveshare All-In-One Pi 4B Heatsink and Fan](https://www.waveshare.com/pi4-fan-pwm.htm)
+
 ---
 
 #### Installing the Fan Service
