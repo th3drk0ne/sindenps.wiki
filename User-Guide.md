@@ -254,13 +254,262 @@ To change:
 Changes apply immediately.
 
 ---
-### 17. Logs & Troubleshooting
+
+### 17. System Temperature
+
+The Service Menu displays the current Raspberry Pi CPU temperature.
+
+Temperature states:
+
+- Normal
+- Warm
+- Hot
+
+The temperature display updates automatically every few seconds.
+
+Example:
+
+```text
+System Temperature
+62.4°C (Normal)
+```
+---
+
+### 18. Fan Control Service
+
+#### Overview
+
+SindenPS includes an optional PWM Fan Control Service for supported Raspberry Pi hardware.
+
+The service monitors CPU temperature and automatically adjusts fan speed using a configurable fan curve.
+
+Supported hardware:
+
+- Raspberry Pi 3
+- Raspberry Pi 4
+
+Raspberry Pi 5 systems use native firmware-controlled fan support and do not require the SindenPS PWM fan service.
+
+---
+
+#### Installing the Fan Service
+
+If your hardware supports PWM fan control, a Fan Service section will appear automatically within the Service Menu.
+
+To install:
+
+1. Open **Service Menu**
+2. Select **Install Fan Service**
+3. Wait for installation to complete
+4. The installer will automatically be replaced with service controls
+
+The following service is installed:
+
+```text
+fan-controller.service
+```
+
+---
+
+#### Fan Service Controls
+
+The dashboard provides standard service controls:
+
+- Start
+- Stop
+- Restart
+- Show Logs
+
+The service status is displayed in real time.
+
+Example:
+
+```text
+fan-controller.service
+active
+```
+
+---
+
+#### Fan Curve Editor
+
+The Fan Curve Editor allows cooling behaviour to be customised directly from the dashboard.
+
+To open:
+
+1. Navigate to **Service Menu**
+2. Locate **fan-controller.service**
+3. Select **Edit Fan Curve**
+
+The editor allows you to create custom cooling profiles without editing files manually.
+
+---
+
+#### Fan Curve Graph
+
+The graph provides a visual representation of the cooling profile.
+
+Features:
+
+- Live curve rendering
+- Automatic graph updates during editing
+- Temperature-to-speed visualisation
+- Current CPU temperature marker displayed on the graph
+
+Graph axes:
+
+| Axis | Function |
+|--------|--------|
+| X Axis | CPU Temperature (°C) |
+| Y Axis | Fan Speed (%) |
+
+This makes it easy to see exactly where the system is currently operating within the curve.
+
+---
+
+#### Fan Curve Points
+
+Each point consists of:
+
+| Temperature | Fan Speed |
+|------------|------------|
+| CPU °C | Fan PWM % |
+
+Default configuration:
+
+| Temperature | Fan Speed |
+|------------|------------|
+| 63°C | 65% |
+| 65°C | 70% |
+| 70°C | 75% |
+| 75°C | 80% |
+| 80°C | 90% |
+| 85°C | 100% |
+
+Temperatures must always be entered in ascending order.
+
+The fan controller automatically interpolates between points to create smooth speed transitions.
+
+---
+
+#### Adding Additional Fan Curve Points
+
+Additional stages can be created:
+
+1. Open **Fan Curve Editor**
+2. Select **Add Point**
+3. Enter:
+   - Temperature
+   - Fan Speed
+4. Save the configuration
+
+Points can be removed using the **Remove** button.
+
+---
+
+#### Minimum Spin
+
+Minimum Spin defines the lowest PWM value used when the fan is running.
+
+Example:
+
+```text
+63%
+```
+
+This helps prevent:
+
+- Fan stall conditions
+- Fan chatter
+- Low-speed motor noise
+
+---
+
+#### Hysteresis Drop
+
+Hysteresis prevents fan speed oscillation when temperatures fluctuate around a threshold.
+
+Default:
+
+```text
+5°C
+```
+
+Example:
+
+- Fan increases speed at 70°C
+- Speed is not reduced again until temperature falls below 65°C
+
+Benefits:
+
+- Reduced noise
+- Smoother operation
+- Extended fan lifespan
+
+---
+
+#### Saving Fan Curve Changes
+
+When finished:
+
+1. Select **Save Fan Curve & Restart**
+2. Configuration is written to disk
+3. `fan-controller.service` is automatically restarted
+4. Updated settings are applied immediately
+
+System reboot is not required.
+
+---
+
+#### Troubleshooting
+
+##### Fan Service Not Visible
+
+Verify that the detected system is:
+
+```text
+Pi3
+Pi4
+```
+
+The service is automatically hidden on unsupported hardware.
+
+##### Fan Not Responding
+
+Check:
+
+```text
+fan-controller.service
+```
+
+is running and review logs using:
+
+```text
+Show Logs
+```
+
+##### High Temperatures
+
+Check:
+
+- Fan wiring
+- PWM connection
+- Airflow
+- Heatsink installation
+- Power supply stability
+
+For Raspberry Pi 4 systems running prolonged CPU load, an official Raspberry Pi power supply is recommended.
+
+---
+
+### 19. Logs & Troubleshooting
 
 Available logs:
 
 - Lightgun Log
 - lightgun.service logs
 - lightgun-monitor.service logs
+- fan-controller.service logs
 - Driver Update logs
 - Firmware Flash logs
 - Platform Update logs
@@ -269,17 +518,4 @@ All logs update automatically while visible.
 
 ---
 
-### 18. System Temperature
-
-The Service Menu tab displays current Raspberry Pi CPU temperature.
-
-Temperature states:
-
-- Normal
-- Warm
-- Hot
-
-This updates automatically every few seconds.
-
-
-✅ That’s it — your SindenPS system is ready to use.
+✅ That's it. Your SindenPS system is now ready to use.
