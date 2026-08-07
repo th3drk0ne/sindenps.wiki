@@ -296,6 +296,16 @@ Recommended Fan for Pi 4B:
 
 [Waveshare All-In-One Pi 4B Heatsink and Fan](https://www.waveshare.com/pi4-fan-pwm.htm)
 
+Manual Wiring to GPIO Pins
+
+<img width="315" height="134" alt="2026-08-07_10-01-19" src="https://github.com/user-attachments/assets/ea3d495b-3eca-46ca-afe2-3861458d438f" />
+
+
+Using Header on PS2 HAT for Sinden v2 board (PWM wire connected to CTRL pin)
+
+<img width="335" height="110" alt="Image (7)" src="https://github.com/user-attachments/assets/1afdc978-b496-4e42-850d-ce215c7a3694" />
+
+
 ---
 
 #### Installing the Fan Service
