@@ -2,7 +2,7 @@
 
 This document explains how to calibrate a **GunCon 2** when it is emulated or presented to a **PlayStation 2 as a USB GunCon 2 device via Arduino**.
 
-⚠️ G-Con2 Calibration calibration on PS2 **does not behave like PS1 GunCon calibration**.  
+⚠️ G-Con2 calibration on PS2 **does not behave like PS1 GunCon calibration**.  
 It uses specific button combinations that are not shown on screen.
 
 ---
