@@ -296,6 +296,9 @@ Recommended Fan for Pi 4B:
 
 [Waveshare All-In-One Pi 4B Heatsink and Fan](https://www.waveshare.com/pi4-fan-pwm.htm)
 
+[Generic AliExpress All-In-One Pi 4B Heatsink and Fan](https://www.aliexpress.com/item/1005005785195824.html?spm=a2g0o.productlist.main.10.57cfSDK2SDK2Fc&algo_pvid=b3d663fb-dc1b-4345-bdb5-853fb3edae08&algo_exp_id=b3d663fb-dc1b-4345-bdb5-853fb3edae08-9&pdp_ext_f=%7B%22order%22%3A%2268%22%2C%22eval%22%3A%221%22%2C%22fromPage%22%3A%22search%22%7D&pdp_npi=6%40dis%21EUR%2112.42%2111.92%21%21%2194.30%2190.53%21%400b15841617860970848414517e0dfc%2112000034347546230%21sea%21IE%210%21ABX%211%210%21n_tag%3A-29910%3Bd%3Ad0c91a42%3Bm03_new_user%3A-29895&curPageLogUid=dOpoaNMedSdV&utparam-url=scene%3Asearch%7Cquery_from%3A%7Cx_object_id%3A1005005785195824%7C_p_origin_prod%3A)
+
+
 Manual Wiring to GPIO Pins:\
 <img width="315" height="134" alt="2026-08-07_10-01-19" src="https://github.com/user-attachments/assets/ea3d495b-3eca-46ca-afe2-3861458d438f" />
 
