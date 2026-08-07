@@ -77,5 +77,6 @@ you can monitor the output from the Sinden Lightgun Driver log on the dashboard
 ```Entering Calibration mode
 G-Con2 Calibration:
 Point the lightgun at the center of the calibration screen and press the trigger
-The log will say calibration complete, you can now press the side button to continue.```
+The log will say calibration complete, you can now press the side button to continue.
+```
  
