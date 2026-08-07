@@ -112,24 +112,6 @@ Arduino Output Device
         ↓
 PlayStation 1 or 2
 ```
-
----
-
-## 📁 Repository Structure
-
-```
-/driver
-    arm32/
-    aarch64/
-    x86_64/
-
-/Linux
-    opt/
-    home/
-    etc/
-
-```
-
 ---
 
 ## 🚀 Project Goals
