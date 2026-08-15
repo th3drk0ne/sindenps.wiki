@@ -10,9 +10,10 @@ I have created some easily reproducible hats and adapters for G-Con2 and G-Con45
 
 ---
 ### SindenPS PS1 Adapter v2
-![SindenPS-PS1V2](https://github.com/th3drk0ne/sindenps/blob/main/PCB/Images/SindenPS-PS1V2.png)
+<img width="462" height="465" alt="image" src="https://github.com/user-attachments/assets/a7be88c1-6508-4e67-ac3e-83e8abd2c928" />
 
-[PCB Gerber](https://github.com/th3drk0ne/sindenps/blob/main/PCB/Gerber/Gerber_Sinden-PS1-Adapter-v2-Rev-1.1_PCB_Sinden-PS1-Adapter-v2-Rev-1.1_2026-02-21.zip?raw=true)\
+
+[PCB Gerber](https://github.com/th3drk0ne/sindenps/blob/main/PCB/Gerber/Gerber_Sinden-PS1-Adapter-v2-Rev-1.1_PCB_Sinden-PS1-Adapter-v2-Rev-1.1_2026-08-15.zip?raw=true)\
 PCB Thickness: 1 mm
 
 BOM:\
