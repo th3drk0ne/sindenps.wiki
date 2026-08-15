@@ -39,9 +39,9 @@ BOM:\
 
 ---
 ### SindenPS PS2 Hat v2
-![SindenPS-PS2HatV2](https://github.com/th3drk0ne/sindenps/blob/main/PCB/Images/SindenPS-PS2HatV2.png)
+<img width="545" height="464" alt="image" src="https://github.com/user-attachments/assets/c408ec94-70c2-43a4-84cb-cd60eac6a3cf" />
 
-[PCB Gerber](https://github.com/th3drk0ne/sindenps/blob/main/PCB/Gerber/Gerber_Sinden-Pi-PS2-Hat-v2_Sinden-Pi-PS2-Hat-v2_2026-02-21.zip?raw=true)\
+[PCB Gerber](https://github.com/th3drk0ne/sindenps/blob/main/PCB/Gerber/Gerber_Sinden-Pi-PS2-Hat-v2_Sinden-Pi-PS2-Hat-v2_2026-08-15.zip?raw=true)\
 PCB Thickness: 1.6 mm
 
 BOM:\
@@ -56,9 +56,9 @@ BOM:\
 
 ---
 ### Sinden PS2 PiZero2W Hat
-![SindenPS-PS2HatPiZero2W](https://github.com/th3drk0ne/sindenps/blob/main/PCB/Images/SindenPS-PS2HatPiZero2W.png)
+<img width="776" height="360" alt="image" src="https://github.com/user-attachments/assets/58916499-2afc-4992-aaf8-09e777999f38" />
 
-[PCB Gerber](https://github.com/th3drk0ne/sindenps/blob/main/PCB/Gerber/Gerber_Sinden-PS2-PiZero2W-Hat_PCB_Sinden-PS2-PiZero2W-Hat_2026-02-21.zip?raw=true)\
+[PCB Gerber](https://github.com/th3drk0ne/sindenps/blob/main/PCB/Gerber/Gerber_Sinden-PS2-PiZero2W-Hat_PCB_Sinden-PS2-PiZero2W-Hat_2026-08-15.zip?raw=true)\
 PCB Thickness: 1.2 mm
 
 BOM:\
