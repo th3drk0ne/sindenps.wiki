@@ -99,7 +99,7 @@ The table below lists the required parts by component type rather than by a spec
 | Ceramic capacitor | 100 nF | 0805 SMD | 1 | C1 |
 | Ceramic capacitor | 100 nF | 0603 SMD | 2 | C2, C3 |
 | Polarised capacitor | 4.7 uF | Case B, 3528 SMD | 1 | C4 |
-| Red indicator LED | Blue | 0603 SMD | 1 | PWR |
+| Power indicator LED | Blue | 0603 SMD | 1 | PWR |
 | Audio socket | PCB-mount audio socket PJ-242 | SMD | 4 | P1-P4 |
 | Resettable fuse | 1206 PTC 125mA | 1206 SMD | 1 | F1 |
 | RCA socket | PCB-mount RCA socket | Through-hole | 1 | RCA |
