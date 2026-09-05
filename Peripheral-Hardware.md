@@ -80,3 +80,47 @@ BOM:\
 
 ---
 [PCB Ordering Guide](https://github.com/th3drk0ne/sindenps/wiki/Order-PCB)
+
+### Konami Interface Board by Widge™
+
+<img width="532" height="336" alt="image" src="https://github.com/user-attachments/assets/6b5f4d36-6d80-4aa9-a50f-fd5a7fbe9c64" />\
+
+BOM:\
+
+The table below lists the required parts by component type rather than by a specific manufacturer or supplier part number.
+
+| Part Type | Value / Description | Package / Mounting | Quantity | Board References |
+|---|---|---:|---:|---|
+| Resistor | 390 ohm | 0603 SMD | 1 | R10 |
+| Resistor | 680 kohm | 0603 SMD | 1 | R1 |
+| Resistor | 1 kohm | 0603 SMD | 8 | R2-R9 |
+| Ceramic capacitor | 100 nF | 0805 SMD | 1 | C1 |
+| Ceramic capacitor | 100 nF | 0603 SMD | 2 | C2, C3 |
+| Polarised capacitor | 4.7 uF | Case B, 3528 SMD | 1 | C4 |
+| Red indicator LED | Red | 0603 SMD | 1 | PWR |
+| Audio socket | PCB-mount audio socket | SMD | 4 | P1-P4 |
+| Resettable fuse | 1206 footprint | 1206 SMD | 1 | F1 |
+| RCA socket | PCB-mount RCA socket | Through-hole | 1 | RCA |
+| Integrated circuit | Video sync separator function | SOP-8 SMD | 1 | LM1881 |
+| Schottky diode | General-purpose Schottky diode | SOD-323 SMD | 4 | D1-D4 |
+
+> Choose parts with the listed value, package, mounting style and electrical function. Manufacturer and supplier part numbers can vary, but replacements must be electrically and physically compatible with the PCB footprint.
+
+this board is quite small and professional manufacturing from a PCM manufacturer is recommended, for this i have supplied the Gerber, BOM and Pick and Place file for ordering form JLCPCB
+
+[PCB Gerber]("https://github.com/th3drk0ne/sindenps/raw/refs/heads/main/PCB/Gerber/Konami%20Interface%20Board/Gerber_Konami-Interface-Board-REV1.3-(PJ-242)_PCB_Konami-Interface-Board-REV1.3-(PJ-2_2026-09-05.zip?raw=true")
+PCB Thickness: 1.2 mm\
+
+[PCB Gerber](https://github.com/th3drk0ne/sindenps/blob/main/PCB/Gerber/Konami_Interface_Board/Gerber_Konami-Interface-Board-REV1.3_2026-09-05.zip)\
+PCB Thickness: 1.6 mm
+
+[PCB BOM](https://github.com/th3drk0ne/sindenps/blob/main/PCB/Gerber/Konami_Interface_Board/BOM_Konami-Interface-Board-REV1.3_2026-09-05.csv)
+
+[PCB Pick and Place](https://github.com/th3drk0ne/sindenps/blob/main/PCB/Gerber/Konami_Interface_Board/PickAndPlace_PCB_Konami-Interface-Board-REV1.3_2026-09-05.csv)
+
+
+
+<img width="532" height="350" alt="image" src="https://github.com/user-attachments/assets/bccb9ba5-29fc-4eaa-855f-ed59bcd3dd12" />
+
+
+[PCBA Ordering Guide](https://github.com/th3drk0ne/sindenps/wiki/Order-PCB#optional-pcb-assembly-pcba)
