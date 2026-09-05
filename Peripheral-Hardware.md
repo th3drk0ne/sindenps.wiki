@@ -87,7 +87,7 @@ BOM:\
 
 <img width="532" height="336" alt="image" src="https://github.com/user-attachments/assets/6b5f4d36-6d80-4aa9-a50f-fd5a7fbe9c64" />\
 
-BOM:\
+BOM:
 
 The table below lists the required parts by component type rather than by a specific manufacturer or supplier part number.
 
