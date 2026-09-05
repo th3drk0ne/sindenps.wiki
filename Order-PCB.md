@@ -180,6 +180,56 @@ Production usually begins automatically after submission.
 
 ---
 
+## Optional: PCB Assembly (PCBA)
+
+If the release includes a BOM file and CPL file, you can also order an assembled PCB from JLCPCB.
+
+### Enable PCB Assembly
+
+1. Set **PCB Assembly** to **Yes**
+2. Select **Top Side**
+3. Leave the remaining assembly options at their defaults
+
+### Upload BOM and CPL Files
+
+Upload the supplied:
+
+- BOM file
+- CPL file
+
+JLCPCB will automatically:
+
+- Match components
+- Display component availability
+- Generate an assembly preview
+
+### Review Components
+
+Check that:
+
+- All required components are matched
+- Component values are correct
+- Any suggested alternatives are suitable
+
+### Review the Assembly Preview
+
+Verify:
+
+- Component positions
+- IC orientation
+- Connector orientation
+- LED and diode polarity
+
+If something looks wrong, **do not continue**.
+
+### PCBA Notes
+
+- Always use the Gerber, BOM and CPL files from the same release.
+- Component availability can change.
+- Some through-hole components may still require manual soldering.
+- If no BOM and CPL files are included, order the board as a standard PCB.
+
+
 ## Common Mistakes to Avoid
 
 ❌ Uploading individual Gerber files instead of a ZIP  
