@@ -1,5 +1,5 @@
 ---
-# G-Con2 and G-Con45 Hardware
+# Peripheral Hardware
 
 ## 1. Existing Arduino Based PS1 and PS2 adapters
 SindenPS is fully compatible with all existing Arduino based adapters as it is based around the original OG Console Guides hardware instructions
@@ -9,11 +9,11 @@ SindenPS is fully compatible with all existing Arduino based adapters as it is b
 I have created some easily reproducible hats and adapters for G-Con2 and G-Con45
 
 ---
-### SindenPS PS1 Adapter v2
-<img width="462" height="465" alt="image" src="https://github.com/user-attachments/assets/a7be88c1-6508-4e67-ac3e-83e8abd2c928" />
+### SindenPS PS1 Adapter v3
+<img width="459" height="464" alt="image" src="https://github.com/user-attachments/assets/fe65e779-2412-473e-aa7b-2c11f915c17f" />
 
 
-[PCB Gerber](https://github.com/th3drk0ne/sindenps/blob/main/PCB/Gerber/Gerber_Sinden-PS1-Adapter-v2-Rev-1.1_PCB_Sinden-PS1-Adapter-v2-Rev-1.1_2026-08-15.zip?raw=true)\
+[PCB Gerber](https://github.com/th3drk0ne/sindenps/blob/main/PCB/Gerber/Gerber_SindenPS-PS1-Adapter-v3_PCB_SindenPS-PS1-Adapter-v3-(PJ-242)_2026-09-05.zip)\
 PCB Thickness: 1 mm
 
 BOM:\
@@ -25,6 +25,10 @@ BOM:\
 
 1 x PS2 Male 90 degree Connector\
 <img width="432" height="308" alt="image" src="https://github.com/th3drk0ne/sindenps/blob/main/PCB/Images/PS2-connector.png" />
+
+1 x PCB Audio Connector PJ-242 4-pin 2.5mm TRRS SMD (optional, required if interfacing with the Konami Interface Board)\
+<img width="400" height="290" alt="image" src="https://github.com/user-attachments/assets/18969a8d-6c2c-42d3-b484-1ba9a5564146" />
+
 
 
 [3D Printable Case by RayneX](https://www.printables.com/model/1633436-sinden-ps1-adapter-shell-sindenps)\
