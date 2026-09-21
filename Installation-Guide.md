@@ -55,5 +55,5 @@ On some environments you my need to use http://sindenps.home/, http://sindenps.h
 This is due to how some routers forward mDNS resolved names on your specific network
 
 
-<img width="1575" height="899" alt="Screenshot from 2026-09-21 12-36-40" src="https://github.com/user-attachments/assets/7649832e-b04c-4eb9-8053-51438f06aa9a" />
+<img src="https://github.com/user-attachments/assets/7649832e-b04c-4eb9-8053-51438f06aa9a" />
 
