@@ -45,7 +45,8 @@ Password: sinden
 wget -qO- "https://raw.githubusercontent.com/th3drk0ne/sindenps/master/setup.sh" | sudo bash
 ```
 ### Reboot to complete the installation and configuration of the serial ports used by the PS2 Arduinos
-![alt](https://github.com/th3drk0ne/sindenps/blob/main/Media/Images/12.png)
+<img alt="image" src="https://github.com/user-attachments/assets/0c757bc7-72d7-47d4-b2de-80ab9abb7b8c" />
+
 
 When successfully deployed you will be able to access the management page here\
 **<http://sindenps.local>** 
