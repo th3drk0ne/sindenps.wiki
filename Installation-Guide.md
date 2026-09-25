@@ -42,7 +42,7 @@ Password: sinden
 ![alt](https://github.com/th3drk0ne/sindenps/blob/main/Media/Images/11.png)
 ### Install SindenPS with the latest official Sinden driver
 ```bash
-sudo bash -c "$(wget -qO- "https://raw.githubusercontent.com/th3drk0ne/sindenps/master/setup.sh")"
+wget -qO- "https://raw.githubusercontent.com/th3drk0ne/sindenps/master/setup.sh" | sudo bash
 ```
 ### Reboot to complete the installation and configuration of the serial ports used by the PS2 Arduinos
 ![alt](https://github.com/th3drk0ne/sindenps/blob/main/Media/Images/12.png)
