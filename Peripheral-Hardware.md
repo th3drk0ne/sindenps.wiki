@@ -34,10 +34,10 @@ BOM:\
 [3D Printable Case by RayneX](https://www.printables.com/model/1633436-sinden-ps1-adapter-shell-sindenps)\
 <img width="320" height="240" alt="image" src="https://github.com/user-attachments/assets/577016a4-9af6-4e25-b958-ba70881e5e1e" />
 
-[3D Printable Case - Remix of RayneX's case with a relief Logo for MJF printing](https://www.printables.com/model/1645558-remix-sinden-ps1-adapter-shell-sindenps)\
-<img width="255" height="300" alt="image" src="https://github.com/user-attachments/assets/5ae20b6e-1bc6-4f16-8f5c-c467b8d70a06" />
 
+[3D Printable Case - SindenPS V3 case with a relief Logo for MJF printing](https://www.printables.com/model/1869217-sindenps-v3-adapter)
 
+<img width="209" height="270" alt="IMG_0567" src="https://github.com/user-attachments/assets/7761cd58-8d28-4c53-b521-6f6d407add66" />
 
 
 
@@ -122,6 +122,11 @@ PCB Thickness: 1.6 mm
 
 
 <img width="532" height="350" alt="image" src="https://github.com/user-attachments/assets/bccb9ba5-29fc-4eaa-855f-ed59bcd3dd12" />
+
+SindenPS V3 Adapter with Konami interface Board
+
+<img width="363" height="216" alt="IMG_0568" src="https://github.com/user-attachments/assets/5c1ff719-0ace-4216-8710-a4dfffacaac4" />
+
 
 
 [PCBA Ordering Guide](https://github.com/th3drk0ne/sindenps/wiki/Order-PCB#optional-pcb-assembly-pcba)
