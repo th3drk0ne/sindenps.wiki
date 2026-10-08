@@ -1,326 +1,434 @@
 # SindenPS Dashboard
+
 ## Quick Start (New Users)
 
 This section gets you up and running with the SindenPS Web Dashboard in just a few minutes.
 
-### 1. Power On & Wait
-- Power on your Raspberry Pi system running SindenPS
-- Wait **1–2 minutes** for the lightgun services to start fully
+---
 
-### 2. Open the Dashboard
-From a phone, tablet, or PC on the same network, open a browser and go to:
- 
-**<http://sindenps.local>**
+## 1. Power On & Wait
 
-On some environments you my need to use <http://sindenps.home>, <http://sindenps.home.arpa> or worst case access using the IP Address of your SindenPS device
-
-This is due to how some routers forward mDNS resolved names on your specific network
+- Power on your Raspberry Pi running SindenPS
+- Allow **1-2 minutes** for services to start
+- Adapter detection and platform identification occur automatically
 
 ---
 
-### 3. Check Dashboard Status
+## 2. Open the Dashboard
+
+From a phone, tablet or PC on the same network, open:
+
+```text
+http://sindenps.local
+```
+
+Depending on your network configuration, you may need to use:
+
+```text
+http://sindenps.home
+```
+
+or
+
+```text
+http://sindenps.home.arpa
+```
+
+If mDNS resolution is unavailable, use the IP address of your SindenPS device.
+
+This behaviour is dependent on how your router handles mDNS forwarding.
+
+---
+
+## 3. Check Dashboard Status
 
 At the top of the page you'll see:
 
 - SindenPS logo
 - Current platform indicator
-- Region indicator (PAL / NTSC / Analog / DHT)
+- Region indicator (PAL / NTSC / ANALOG / DHT)
 - Dual adapter indicators when two adapters are connected
-- Real-time status updates
+- Real-time adapter status
+- Automatic vendor theme selection
 
-Status indicators:
+### Status Indicators
 
 | Indicator | Meaning |
 |------------|------------|
-| G-con45/Guncon | PlayStation 1 mode detected |
-| G-con2/Guncon2 | PlayStation 2 mode detected |
+| G-Con45 | PlayStation 1 Namco mode |
+| Hyper Blaster | Konami mode |
+| Sony | Sony analog mode |
+| Philips | Philips CD-i mode |
+| G-Con2 | PlayStation 2 mode |
 | Loading | Adapter detection/configuration in progress |
-| Offline/Game Over | lightgun.service not running | go to the **Service Menu** tab and start the service.
+| Offline | `lightgun.service` is not running |
 
-The dashboard colour theme changes automatically:
+If the dashboard shows **Offline**:
 
-- Red = Namco G-Con45/Guncon
-- Blue = Namco G-con2/Guncon2
-- Yellow = Konami Hyper Blaster/Justifier
+1. Open **Service Menu**
+2. Start `lightgun.service`
+3. Wait a few seconds for detection to complete
+
+### Automatic Theme Colours
+
+- Red = Namco G-Con45 / Guncon
+- Blue = Namco G-Con2 / Guncon2
+- Yellow = Konami Hyper Blaster / Justifier
 - Green = Sony Analog
+- Purple = Philips CD-i
 
 ---
 
-### 4. Start the Lightgun Service
-1. Open the **Service Menu** tab
-2. Find `lightgun.service`
+## 4. Start the Lightgun Service
+
+1. Open **Service Menu**
+2. Locate `lightgun.service`
 3. Click **Start**
-4. Wait a few seconds until the status shows `active`
+4. Wait until status changes to:
 
-(Optional: start `lightgun-monitor.service` as well)
+```text
+active
+```
+
+Optional:
+
+```text
+lightgun-monitor.service
+```
+
+can also be started.
 
 ---
 
-### 5. Verify Platform (G-Con2 / G-Con45)
-- The platform is detected automatically
-- The active mode is shown by:
-  - The **icon** next to the logo
-  - The **theme colour** of the UI
-- No manual selection is required
+## 5. Verify Platform Detection
+
+The platform is detected automatically.
+
+The active mode is shown by:
+
+- Dashboard icons
+- Dashboard colour theme
+- Platform indicators
+- Connected Adapter information
+
+No manual platform selection is required.
 
 ---
 
-### 6. Edit Configuration
-1. Open the **Configuration** tab
-2. Player 1 and Player 2 settings are shown separately
-3. Settings are grouped by category (Camera, Buttons, Recoil, etc.)
-4. Comments from the original config are shown under each setting
+## 6. Verify Adapter Detection
+
+Open **Service Menu** and review the **Connected Adapters** section.
+
+The dashboard automatically displays:
+
+- Connected adapters
+- Player numbers
+- Firmware type
+- Serial chipset
+- Upload baud rate
+
+Example:
+
+```text
+Player 1
+Alias       : /dev/ttyGCON45S_0
+Device      : /dev/ttyUSB0
+Serial Type : CH340
+Baud        : 57600
+Firmware    : KONAMI-PAL
+```
+
+If adapters are still being configured:
+
+```text
+Configuring Adapters...
+```
+
+will be displayed.
+
+---
+
+## 7. Edit Configuration
+
+1. Open **Configuration**
+2. Player 1 and Player 2 are shown separately
+3. Settings are grouped by category
+4. Original configuration comments are displayed below settings
+
+Categories include:
+
+- Device & Ports
+- Calibration
+- Camera & Exposure
+- Recoil
+- Buttons
+- Joystick Mode
 
 When finished:
-- Click **Save & Restart**
-- The system automatically:
-  - Creates a backup
-  - Saves changes safely
-  - Restarts the lightgun service
+
+1. Click **Save & Restart**
+
+The dashboard automatically:
+
+- Creates a backup
+- Saves the configuration
+- Restarts `lightgun.service`
 
 ---
 
-### 7. Use Profiles (Recommended)
-Profiles let you quickly switch between setups.
+## 8. Use Profiles (Recommended)
 
-**Save a profile**
+Profiles allow rapid switching between configurations.
+
+### Save a Profile
+
 1. Configure settings
 2. Click **Save as Profile**
-3. Enter a name (e.g. `TimeCrisis`, `PointBlank`)
+3. Enter a name
 
-**Activate a profile**
-1. Select a profile from the dropdown
+Example:
+
+```text
+TimeCrisis
+PointBlank
+VampireNight
+```
+
+### Activate a Profile
+
+1. Select profile
 2. Click **Activate Profile**
-3. The system backs up the current config and restarts automatically
 
-**Delete a profile**
-1. Select the profile
-2. Click Delete Profile
-3. Confirm removal
+The dashboard automatically:
+
+- Creates a backup
+- Applies the profile
+- Restarts `lightgun.service`
+
+### Delete a Profile
+
+1. Select profile
+2. Click **Delete Profile**
+3. Confirm deletion
 
 Profile deletion cannot be undone.
 
-**Restore a profile**
-The restore system displays:
-
-- Timestamp
-- Backup file name
-- Backup size
-
-Selecting Restore automatically:
-
-1. Restores the configuration
-2. Creates a safety backup
-3. Restarts lightgun.service
-
 ---
 
-### 8. Restore a Backup (If Something Goes Wrong)
-1. Go to **Configuration**
+## 9. Restore a Backup
+
+1. Open **Configuration**
 2. Enable **Restore**
 3. Click **Restore Backup**
-4. Select a backup from the list
+4. Select the required backup
 
-A safety backup of the current file is always created before restoring.
+The dashboard automatically:
 
----
+- Creates a safety backup
+- Restores the selected configuration
+- Restarts `lightgun.service`
 
-### 9. View Logs (Troubleshooting)
-- **Lightgun Log tab**: live driver output
-- **Service Menu tab → Show Logs**: systemd service logs
-- **Driver Update → Show Logs**: update script output
+Backup entries display:
 
-Logs update automatically while visible.
-
----
-
-### 10. SindenPS Platform Updates
-
-The dashboard automatically checks GitHub for newer SindenPS releases.
-
-If a newer version exists:
-
-- An update banner appears at the top of the page
-- Current and available versions are displayed
-
-Updating:
-
-1. Open Services
-2. Locate SindenPS Platform
-3. Click Update Now
-
-During updates:
-
-- Buttons become disabled
-- Status changes to Updating...
-- Progress can be viewed using Show Logs
-
-Once complete the dashboard returns to normal operation.
+- Filename
+- Timestamp
+- File size
 
 ---
 
-### 11. Update the Driver (Optional)
+## 10. Game Compatibility Guide
 
-1. Go to **Services → Driver Update**
-2. Choose a channel:
-   - `latest` (recommended)
-   - `previous`
-   - `beta`
-3. Click **Check**
-4. Click **Update Now**
+The dashboard includes a built-in compatibility guide for supported PlayStation lightgun titles.
 
-The system will update and restart services automatically.
+To open:
+
+1. Open **Configuration**
+2. Click **Guide**
+
+Information provided includes:
+
+- Supported lightguns
+- Gun compatibility
+- Port mappings
+- Region compatibility
+- Player support
+- Additional requirements
+- Game-specific notes
+
+Supported systems:
+
+- PlayStation 1
+- PlayStation 2
+
+Games are filtered automatically by system.
 
 ---
 
-### 12. Flash Adapter Firmware
+## 11. Firmware Flashing
 
-1. Open Services
-2. Locate SindenPS Adapter Firmware
+1. Open **Service Menu**
+2. Locate **SindenPS Adapter Firmware**
 3. Select a firmware image
-4. Select adapter port
-5. Select baud rate:
+4. Select the adapter port
+5. Verify detected chipset information
+6. Click **Flash Firmware**
 
-   - 57600 - Arduino Nano/Uno Clone based controllers with old bootloader
-   - 115200 - Official UNO Controller with new bootloader
+The dashboard automatically detects:
 
-6. Click Flash Firmware
+- Serial chipset
+- Upload baud rate
+- Connected adapter aliases
 
-Supported firmware files are loaded automatically from:
+Supported serial types include:
 
+- CH340
+- FTDI
+- CP2102
+- ATmega16U2
+
+Firmware is loaded automatically from:
+
+```text
 /home/sinden/Firmware
+```
 
-Notes:
+### Notes
 
-- Files containing ".with_bootloader." are not supported
-- Firmware logs can be viewed using Show Logs
+- Files containing `.with_bootloader.` are not supported
+- Firmware logs can be viewed via **Show Logs**
 - Adapter ports refresh automatically
 - Multiple adapters are supported
+- Upload baud rate selection is automatic
 
 ---
 
-### 13. Connected Adapters
+## 12. Connected Adapters
 
-The Service Menu tab includes a Connected Adapters panel.
+The Service Menu includes a Connected Adapters panel.
 
-For each adapter the dashboard shows:
+For each adapter the dashboard displays:
 
 - Player number
 - Alias
-- Device path
-- Firmware type (PS1 mode)
+- Real device path
+- Firmware type
+- Serial chipset
+- Upload baud rate
 
-When two adapters are connected they are displayed separately.
+Example:
 
---
+```text
+Player 1
+Alias       : /dev/ttyGCON45S_0
+Device      : /dev/ttyUSB0
+Serial Type : CH340
+Baud        : 57600
+Firmware    : KONAMI-PAL
+```
 
-### 14. View Logs (Troubleshooting)
-
-- **Lightgun Log tab** – live driver output  
-- **Services → Show Logs** – systemd service logs  
-- **Driver Update → Show Logs**  
-- **Platform Update → Show Logs**  
-- **Firmware Flash → Show Logs**
-
-Logs update automatically while visible.
-
----
-
-### 15. Reboot / Shutdown
-
-From the **Service Menu** tab:
-- **Reboot OS** – restarts the system  
-- **Shutdown OS** – powers off safely  
-
-You’ll be asked to confirm before shutdown.
+Dual-adapter systems display adapters separately.
 
 ---
 
-### 16. Icon Set
+## 13. Dashboard Icon Set
 
-You can change which icon style is used throughout the dashboard.
-
-Options:
+The dashboard supports two icon styles:
 
 - PAL
 - USA
 
 To change:
 
-1. Open Services
-2. Locate Dashboard Icon Set
+1. Open **Service Menu**
+2. Locate **Icon Set**
 3. Select PAL or USA
 
-Changes apply immediately.
+Changes are applied immediately.
 
 ---
 
-### 17. System Temperature
+## 14. System Temperature
 
-The Service Menu displays the current Raspberry Pi CPU temperature.
+The Service Menu displays the current CPU temperature.
 
-Temperature states:
+Possible states:
 
-- Normal
-- Warm
-- Hot
-
-The temperature display updates automatically every few seconds.
+- NORMAL
+- WARM
+- HOT
 
 Example:
 
 ```text
 System Temperature
-62.4°C (Normal)
+62.4°C (NORMAL)
 ```
+
+Status updates automatically every few seconds.
+
 ---
 
-### 18. Fan Control Service
+## 15. SindenPS Platform Updates
 
-#### Overview
+The dashboard automatically checks GitHub for newer SindenPS versions.
 
-SindenPS includes an optional PWM Fan Control Service for supported Raspberry Pi hardware.
+When an update is available:
 
-The service monitors CPU temperature and automatically adjusts fan speed using a configurable fan curve.
+- An update banner appears
+- Current version is displayed
+- Available version is displayed
 
-Supported hardware:
+To update:
+
+1. Open **Service Menu**
+2. Locate **SindenPS Platform**
+3. Click **Update Now**
+
+During updates:
+
+- Controls become disabled
+- Status changes to:
+
+```text
+Updating...
+```
+
+- Progress can be viewed using **Show Logs**
+
+---
+
+## 16. Fan Control Service
+
+### Overview
+
+SindenPS includes an optional PWM fan control service.
+
+Supported platforms:
 
 - Raspberry Pi 3
 - Raspberry Pi 4
 
-Raspberry Pi 5 systems use native firmware-controlled fan support and do not require the SindenPS PWM fan service.
+Not required:
 
-Recommended Fan for Pi 4B:
+- Raspberry Pi 5
 
-<img width="160" height="160" alt="image" src="https://github.com/user-attachments/assets/67dbe0f9-ed56-4bc1-8e9a-ea49801952ef" />
+Pi 5 uses native firmware-controlled cooling.
 
-[Waveshare All-In-One Pi 4B Heatsink and Fan](https://www.waveshare.com/pi4-fan-pwm.htm)
-
-[Generic AliExpress All-In-One Pi 4B Heatsink and Fan](https://www.aliexpress.com/item/1005005785195824.html?spm=a2g0o.productlist.main.10.57cfSDK2SDK2Fc&algo_pvid=b3d663fb-dc1b-4345-bdb5-853fb3edae08&algo_exp_id=b3d663fb-dc1b-4345-bdb5-853fb3edae08-9&pdp_ext_f=%7B%22order%22%3A%2268%22%2C%22eval%22%3A%221%22%2C%22fromPage%22%3A%22search%22%7D&pdp_npi=6%40dis%21EUR%2112.42%2111.92%21%21%2194.30%2190.53%21%400b15841617860970848414517e0dfc%2112000034347546230%21sea%21IE%210%21ABX%211%210%21n_tag%3A-29910%3Bd%3Ad0c91a42%3Bm03_new_user%3A-29895&curPageLogUid=dOpoaNMedSdV&utparam-url=scene%3Asearch%7Cquery_from%3A%7Cx_object_id%3A1005005785195824%7C_p_origin_prod%3A)
-
-
-Manual Wiring to GPIO Pins:\
-<img width="315" height="134" alt="2026-08-07_10-01-19" src="https://github.com/user-attachments/assets/ea3d495b-3eca-46ca-afe2-3861458d438f" />
-
-
-Using Header on PS2 HAT for Sinden v2 board (PWM wire connected to CTRL pin):\
-<img width="335" height="110" alt="Image (7)" src="https://github.com/user-attachments/assets/1afdc978-b496-4e42-850d-ce215c7a3694" />
-
+The dashboard automatically hides PWM controls on unsupported hardware.
 
 ---
 
-#### Installing the Fan Service
+### Installing the Fan Service
 
-If your hardware supports PWM fan control, a Fan Service section will appear automatically within the Service Menu.
+When supported hardware is detected, a Fan Service section appears automatically.
 
 To install:
 
 1. Open **Service Menu**
-2. Select **Install Fan Service**
+2. Click **Install Fan Service**
 3. Wait for installation to complete
-4. The installer will automatically be replaced with service controls
 
-The following service is installed:
+The service installed is:
 
 ```text
 fan-controller.service
@@ -328,16 +436,16 @@ fan-controller.service
 
 ---
 
-#### Fan Service Controls
+### Fan Service Controls
 
-The dashboard provides standard service controls:
+The service supports:
 
 - Start
 - Stop
 - Restart
 - Show Logs
 
-The service status is displayed in real time.
+Real-time service status is displayed directly on the dashboard.
 
 Example:
 
@@ -348,30 +456,27 @@ active
 
 ---
 
-#### Fan Curve Editor
+### Fan Curve Editor
 
-The Fan Curve Editor allows cooling behaviour to be customised directly from the dashboard.
+To customise cooling behaviour:
 
-To open:
+1. Open **Service Menu**
+2. Locate `fan-controller.service`
+3. Click **Edit Fan Curve**
 
-1. Navigate to **Service Menu**
-2. Locate **fan-controller.service**
-3. Select **Edit Fan Curve**
-
-The editor allows you to create custom cooling profiles without editing files manually.
+Configuration can be modified without editing files manually.
 
 ---
 
-#### Fan Curve Graph
+### Fan Curve Graph
 
-The graph provides a visual representation of the cooling profile.
+The graph provides a visual representation of cooling behaviour.
 
 Features:
 
 - Live curve rendering
-- Automatic graph updates during editing
+- Automatic redraw while editing
 - Temperature-to-speed visualisation
-- Current CPU temperature marker displayed on the graph
 
 Graph axes:
 
@@ -380,17 +485,15 @@ Graph axes:
 | X Axis | CPU Temperature (°C) |
 | Y Axis | Fan Speed (%) |
 
-This makes it easy to see exactly where the system is currently operating within the curve.
-
 ---
 
-#### Fan Curve Points
+### Fan Curve Points
 
 Each point consists of:
 
 | Temperature | Fan Speed |
 |------------|------------|
-| CPU °C | Fan PWM % |
+| CPU °C | PWM % |
 
 Default configuration:
 
@@ -403,48 +506,46 @@ Default configuration:
 | 80°C | 90% |
 | 85°C | 100% |
 
-Temperatures must always be entered in ascending order.
+Temperature points must remain in ascending order.
 
-The fan controller automatically interpolates between points to create smooth speed transitions.
+The controller interpolates between points automatically.
 
 ---
 
-#### Adding Additional Fan Curve Points
+### Adding Additional Points
 
-Additional stages can be created:
-
-1. Open **Fan Curve Editor**
-2. Select **Add Point**
+1. Open Fan Curve Editor
+2. Click **Add Point**
 3. Enter:
    - Temperature
    - Fan Speed
-4. Save the configuration
+4. Save configuration
 
-Points can be removed using the **Remove** button.
+Points can be removed using **Remove**.
 
 ---
 
-#### Minimum Spin
+### Minimum Spin
 
-Minimum Spin defines the lowest PWM value used when the fan is running.
+Defines the lowest permitted PWM value.
 
-Example:
+Default:
 
 ```text
 63%
 ```
 
-This helps prevent:
+Benefits:
 
-- Fan stall conditions
-- Fan chatter
-- Low-speed motor noise
+- Prevents stalling
+- Prevents chatter
+- Reduces low-speed noise
 
 ---
 
-#### Hysteresis Drop
+### Hysteresis Drop
 
-Hysteresis prevents fan speed oscillation when temperatures fluctuate around a threshold.
+Prevents rapid fan speed changes around thresholds.
 
 Default:
 
@@ -454,46 +555,63 @@ Default:
 
 Example:
 
-- Fan increases speed at 70°C
-- Speed is not reduced again until temperature falls below 65°C
+```text
+Speed increase at 70°C
+Speed reduction below 65°C
+```
 
 Benefits:
 
 - Reduced noise
-- Smoother operation
-- Extended fan lifespan
+- Smoother behavior
+- Longer fan lifespan
 
 ---
 
-#### Saving Fan Curve Changes
+### Saving Changes
 
 When finished:
 
-1. Select **Save Fan Curve & Restart**
-2. Configuration is written to disk
-3. `fan-controller.service` is automatically restarted
-4. Updated settings are applied immediately
+1. Click **Save Fan Curve & Restart**
 
-System reboot is not required.
+The dashboard automatically:
+
+- Saves configuration
+- Creates a backup
+- Restarts `fan-controller.service`
+
+No reboot is required.
 
 ---
 
-#### Troubleshooting
+### Recommended Pi 4 Cooling
 
-##### Fan Service Not Visible
+Recommended cooler:
 
-Verify that the detected system is:
+Waveshare Pi 4 PWM Fan Heatsink
+
+Alternative:
+
+Generic AliExpress PWM heatsink/fan assemblies compatible with Raspberry Pi 4.
+
+---
+
+### Fan Troubleshooting
+
+#### Fan Service Not Visible
+
+Verify the platform is:
 
 ```text
 Pi3
 Pi4
 ```
 
-The service is automatically hidden on unsupported hardware.
+PWM fan controls are hidden on unsupported hardware.
 
-##### Fan Not Responding
+#### Fan Not Responding
 
-Check:
+Verify:
 
 ```text
 fan-controller.service
@@ -505,7 +623,7 @@ is running and review logs using:
 Show Logs
 ```
 
-##### High Temperatures
+#### High Temperatures
 
 Check:
 
@@ -515,23 +633,75 @@ Check:
 - Heatsink installation
 - Power supply stability
 
-For Raspberry Pi 4 systems running prolonged CPU load, an official Raspberry Pi power supply is recommended.
+For sustained Raspberry Pi 4 workloads, the official Raspberry Pi power supply is recommended.
 
 ---
 
-### 19. Logs & Troubleshooting
+## 17. Logs & Troubleshooting
 
-Available logs:
+Available log sources:
 
 - Lightgun Log
-- lightgun.service logs
-- lightgun-monitor.service logs
-- fan-controller.service logs
-- Driver Update logs
+- `lightgun.service`
+- `lightgun-monitor.service`
+- `fan-controller.service`
 - Firmware Flash logs
 - Platform Update logs
 
 All logs update automatically while visible.
+
+---
+
+## 18. Reboot & Shutdown
+
+From **Service Menu**:
+
+### Reboot
+
+```text
+Reboot OS
+```
+
+Restarts the Raspberry Pi.
+
+### Shutdown
+
+```text
+Shutdown OS
+```
+
+Safely powers off the system.
+
+Confirmation prompts are displayed before execution.
+
+---
+
+## Dashboard Features
+
+Current SindenPS Dashboard features:
+
+- Automatic platform detection
+- Automatic adapter detection
+- Dynamic vendor themes
+- Philips CD-i support
+- Hyper Blaster support
+- Sony Analog support
+- Dual adapter support
+- Profile management
+- Configuration backups
+- Firmware flashing
+- Automatic baud-rate detection
+- Live service logs
+- Live driver logs
+- Game Compatibility Guide
+- Fan service installation
+- Fan curve editor
+- Platform updates
+- Icon set switching
+- System temperature monitoring
+- Mobile pull-to-refresh
+- Progressive Web App support
+- Reboot and shutdown controls
 
 ---
 
