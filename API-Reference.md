@@ -1,19 +1,36 @@
-# SindenPS Web Dashboard API Reference #
+# SindenPS Web Dashboard API Reference
 
-This document describes the HTTP APIs exposed by the Flask backend (`app.py`) and consumed by the SindenPS Dashboard frontend (`index.html`). The dashboard provides local management of lightgun services, configuration, profiles, backups, firmware, updates and system operations.
+This document describes the HTTP APIs exposed by the Flask backend (`app.py`) and consumed by the SindenPS Dashboard frontend (`index.html`).
+
+The dashboard provides local management of:
+
+- Lightgun services
+- Adapter detection
+- Configuration management
+- Profiles
+- Backups and restores
+- Firmware flashing
+- Compatibility guides
+- Fan controller management
+- Platform updates
+- System management
 
 ---
 
-## Overview
+# Overview
 
 - Backend: Python 3 + Flask
 - Frontend: Single-page HTML/CSS/JavaScript dashboard
 - Transport: JSON over HTTP
 - Authentication: None
 - Intended Environment: Trusted local network only
-- Base URL: `http://<host>`
+- Base URL:
 
-All API endpoints are prefixed with `/api/` unless otherwise stated. 【1-13e199】【2-c5c851】
+```text
+http://<host>
+```
+
+All API endpoints are prefixed with `/api/` unless otherwise stated.
 
 ---
 
@@ -30,6 +47,7 @@ Simple service health check.
   "ok": true
 }
 ```
+
 ---
 
 # Version API
@@ -43,7 +61,7 @@ Returns the installed SindenPS platform version.
 ```json
 {
   "ok": true,
-  "sindenps_version": "1.2.3"
+  "sindenps_version": "1.0.18"
 }
 ```
 
@@ -53,7 +71,7 @@ Returns the installed SindenPS platform version.
 
 ## GET /api/temperature
 
-Returns the Raspberry Pi CPU temperature.
+Returns Raspberry Pi CPU temperature information.
 
 ### Response
 
@@ -61,17 +79,15 @@ Returns the Raspberry Pi CPU temperature.
 {
   "ok": true,
   "temperature": 47.3,
-  "state": "Normal"
+  "state": "NORMAL"
 }
 ```
 
-Possible states:
+### Possible States
 
-- Normal
-- Warm
-- Hot
-
-【2-c5c851】【3-42b92a】
+- NORMAL
+- WARM
+- HOT
 
 ---
 
@@ -79,32 +95,34 @@ Possible states:
 
 ## GET /api/services
 
-Returns the status of managed systemd services.
+Returns current service status.
 
 ### Response
 
 ```json
 {
   "lightgun.service": "active",
-  "lightgun-monitor.service": "inactive"
+  "lightgun-monitor.service": "active"
 }
 ```
+
 ---
 
 ## POST /api/service/<service>/<action>
 
-Start, stop or restart a managed service.
+Controls a service.
 
 ### Supported Services
 
-- `lightgun.service`
-- `lightgun-monitor.service`
+- lightgun.service
+- lightgun-monitor.service
+- fan-controller.service
 
 ### Supported Actions
 
-- `start`
-- `stop`
-- `restart`
+- start
+- stop
+- restart
 
 ### Response
 
@@ -114,6 +132,7 @@ Start, stop or restart a managed service.
   "status": "active"
 }
 ```
+
 ---
 
 ## GET /api/logs/<service>
@@ -127,13 +146,14 @@ Returns `systemctl status` output for a service.
   "logs": "<systemd output>"
 }
 ```
+
 ---
 
 # Platform Detection
 
 ## GET /api/platform
 
-Returns the detected operating mode and adapter information.
+Returns active operating mode and connected adapter information.
 
 ### Response
 
@@ -141,13 +161,17 @@ Returns the detected operating mode and adapter information.
 {
   "ok": true,
   "platform": "ps1",
+  "firmware": "KONAMI-PAL",
+  "vendor": "KONAMI",
+  "variant": "PAL",
   "detecting": false,
+  "fan_supported": true,
+  "pi_model": "Pi4",
   "adapters": [
     {
-      "player": 1,
-      "vendor": "GCON45",
-      "variant": "PAL",
-      "firmware": "PAL"
+      "firmware": "KONAMI-PAL",
+      "vendor": "KONAMI",
+      "variant": "PAL"
     }
   ]
 }
@@ -167,11 +191,13 @@ Returns the detected operating mode and adapter information.
 | Field | Description |
 |---------|---------|
 | platform | ps1 or ps2 |
-| detecting | adapter detection active |
-| adapters | detected adapters |
-| vendor | adapter vendor |
+| firmware | Full detected firmware string |
+| vendor | Adapter vendor |
 | variant | PAL / NTSC / ANALOG / DHT |
-| firmware | detected adapter firmware |
+| detecting | Adapter detection currently running |
+| fan_supported | PWM fan support available |
+| pi_model | Raspberry Pi model |
+| adapters | Connected adapters |
 
 ---
 
@@ -179,9 +205,9 @@ Returns the detected operating mode and adapter information.
 
 ## GET /api/adapters
 
-Returns detected adapter information.
+Returns connected adapter details.
 
-### Response
+### PS1 Response
 
 ```json
 {
@@ -191,25 +217,138 @@ Returns detected adapter information.
       "player": 1,
       "alias": "/dev/ttyGCON45S_0",
       "target": "/dev/ttyUSB0",
-      "firmware": "PAL"
+      "firmware": "KONAMI-PAL",
+      "serial_type": "CH340",
+      "expected_baud": "57600"
     }
   ]
 }
 ```
 
-### Notes
+### PS2 Response
 
-- Multiple adapters may be returned.
-- Both Player 1 and Player 2 adapters are supported.
-- Used by the Connected Adapters dashboard panel.
+```json
+{
+  "ok": true,
+  "adapters": [
+    {
+      "player": 1,
+      "alias": "/dev/ttyGCON2S_0",
+      "target": "/dev/ttyAMA0",
+      "firmware": ""
+    }
+  ]
+}
+```
+
+### Fields
+
+| Field | Description |
+|---------|---------|
+| player | Player number |
+| alias | Friendly adapter alias |
+| target | Actual serial device |
+| firmware | Detected firmware |
+| serial_type | USB serial chipset |
+| expected_baud | Detected flashing baud rate |
 
 ---
 
-# System Power Actions
+# Fan Controller APIs
+
+## GET /api/fan/status
+
+Returns fan controller installation and runtime status.
+
+### Response
+
+```json
+{
+  "installed": true,
+  "status": "active"
+}
+```
+
+### Possible Status Values
+
+- active
+- inactive
+- failed
+- not-installed
+
+---
+
+## POST /api/fan/install
+
+Installs PWM fan controller support.
+
+### Response
+
+```json
+{
+  "ok": true,
+  "output": "...",
+  "error": ""
+}
+```
+
+---
+
+## GET /api/fan/config
+
+Returns current fan curve configuration.
+
+### Response
+
+```json
+{
+  "ok": true,
+  "config": {
+    "tempSteps": [63, 65, 70, 75, 80, 85],
+    "speedSteps": [65, 70, 75, 80, 90, 100],
+    "minSpin": 63,
+    "hystDrop": 5
+  },
+  "path": "/opt/fan-controller/fan_curve.json"
+}
+```
+
+---
+
+## POST /api/fan/config
+
+Updates fan configuration and restarts the service.
+
+### Request
+
+```json
+{
+  "tempSteps": [63, 65, 70],
+  "speedSteps": [65, 75, 90],
+  "minSpin": 63,
+  "hystDrop": 5
+}
+```
+
+### Response
+
+```json
+{
+  "ok": true,
+  "config": {},
+  "backup": "/opt/fan-controller/fan_curve.json.bak",
+  "restarted": true,
+  "status": "active"
+}
+```
+
+---
+
+# System Power APIs
 
 ## POST /api/system/<action>
 
-Performs power management operations.
+Performs operating system power management.
 
 ### Supported Actions
 
@@ -223,13 +362,14 @@ Performs power management operations.
   "ok": true
 }
 ```
+
 ---
 
-# Sinden Log
+# Sinden Runtime Log
 
 ## GET /api/sinden-log
 
-Returns the current Sinden runtime log.
+Returns the active Sinden runtime log.
 
 ### Response
 
@@ -238,6 +378,7 @@ Returns the current Sinden runtime log.
   "logs": "<log contents>"
 }
 ```
+
 ---
 
 # Configuration APIs
@@ -257,13 +398,26 @@ Returns configuration settings.
   "player2": [],
   "player1Groups": [],
   "player2Groups": [],
+  "player2_supported": true,
   "source": "live",
   "profile": ""
 }
 ```
+
+### Additional Fields
+
+| Field | Description |
+|---------|---------|
+| player1Groups | Categorised Player 1 settings |
+| player2Groups | Categorised Player 2 settings |
+| player2_supported | Player 2 support on current hardware |
+| source | live or profile |
+
 ---
 
 ## POST /api/config/save
+
+Saves configuration changes.
 
 ### Request
 
@@ -281,42 +435,47 @@ Returns configuration settings.
 {
   "ok": true,
   "platform": "ps2",
-  "path": "/config/file",
+  "path": "/home/sinden/Lightgun/PS2/LightgunMono.exe.config",
   "backup": "/config/backups/file.TIMESTAMP.bak"
 }
 ```
+
 ---
 
 # Profile Management
 
 ## GET /api/config/profiles?platform=<ps1|ps2>
 
-Returns available profiles.
+Lists saved profiles.
 
 ### Response
 
 ```json
 {
   "ok": true,
+  "platform": "ps2",
   "profiles": [
     {
-      "name": "default",
+      "name": "Default",
       "path": "/path/profile.config",
       "mtime": 1700000000
     }
   ]
 }
 ```
+
 ---
 
 ## POST /api/config/profile/save
+
+Creates a profile from the current configuration.
 
 ### Request
 
 ```json
 {
   "platform": "ps2",
-  "name": "myprofile",
+  "name": "MyProfile",
   "overwrite": false
 }
 ```
@@ -326,36 +485,81 @@ Returns available profiles.
 ```json
 {
   "ok": true,
-  "profile": "myprofile"
+  "platform": "ps2",
+  "profile": "MyProfile",
+  "path": "/path/profile.config"
 }
 ```
+
 ---
 
 ## POST /api/config/profile/load
 
-Loads a profile into the live configuration.
+Loads a saved profile.
+
+### Request
+
+```json
+{
+  "platform": "ps2",
+  "name": "MyProfile"
+}
+```
 
 ### Response
 
 ```json
 {
   "ok": true,
-  "backup": "/config/backups/file.TIMESTAMP.bak"
+  "platform": "ps2",
+  "profile": "MyProfile",
+  "path": "/path/live.config",
+  "backup": "/path/backup.bak"
 }
 ```
+
 ---
 
 ## POST /api/config/profile/delete
 
-Deletes a saved profile.
+Deletes a profile.
+
+### Request
+
+```json
+{
+  "platform": "ps2",
+  "name": "MyProfile"
+}
+```
 
 ### Response
 
 ```json
 {
-  "ok": true
+  "ok": true,
+  "platform": "ps2",
+  "profile": "MyProfile"
 }
 ```
+
+---
+
+# Last Active Profile
+
+## GET /api/settings/profile?platform=<ps1|ps2>
+
+Returns the last activated profile.
+
+### Response
+
+```json
+{
+  "ok": true,
+  "profile": "Default"
+}
+```
+
 ---
 
 # Backup & Restore
@@ -373,22 +577,26 @@ Returns available backups.
   "backups": [
     {
       "name": "LightgunMono.exe.config.TIMESTAMP.bak",
+      "path": "/path/file.bak",
       "mtime": 1700000000,
       "size": 12345
     }
   ]
 }
 ```
+
 ---
 
 ## POST /api/config/backup/restore
+
+Restores a backup.
 
 ### Request
 
 ```json
 {
   "platform": "ps2",
-  "filename": "backupfile.bak"
+  "filename": "LightgunMono.exe.config.TIMESTAMP.bak"
 }
 ```
 
@@ -397,99 +605,47 @@ Returns available backups.
 ```json
 {
   "ok": true,
-  "backup": "/config/backups/file.TIMESTAMP.bak"
+  "platform": "ps2",
+  "path": "/path/live.config",
+  "restored_from": "/path/backup.bak",
+  "safety_backup": "/path/restore.bak"
 }
 ```
----
-
-# Driver Update APIs
-
-## GET /api/update/status
-
-Returns current driver update state.
 
 ---
 
-## GET /api/update/check?channel=<channel>
+# Game Compatibility Guide API
 
-### Supported Channels
+## GET /api/game-guides
 
-- latest
-- previous
-- beta
-- ubuntu
-
----
-
-## POST /api/update/apply
-
-### Request
-
-```json
-{
-  "channel": "latest"
-}
-```
----
-
-## GET /api/update/logs
-
-Returns driver update logs.
-
-### Response
-
-```json
-{
-  "logs": "<update log>"
-}
-```
----
-
-# SindenPS Platform Update APIs
-
-## GET /api/sindenps/status
+Returns PS1 and PS2 lightgun compatibility guide data.
 
 ### Response
 
 ```json
 {
   "ok": true,
-  "running": false
-}
-```
----
-
-## POST /api/sindenps/update
-
-### Success
-
-```json
-{
-  "ok": true
-}
-```
-
-### Error
-
-```json
-{
-  "ok": false,
-  "error": "Update already running"
-}
-```
----
-
-## GET /api/sindenps/logs
-
-### Response
-
-```json
-{
-  "logs": "<platform update log>"
+  "games": [
+    {
+      "title": "Time Crisis",
+      "system": "PS1",
+      "players": 1,
+      "gun_support": [],
+      "ports": [],
+      "requirements": [],
+      "notes": []
+    }
+  ]
 }
 ```
 
-【1-13e199】【2-c5c851】
+### Notes
+
+- Supports PS1 and PS2 entries.
+- Used by the Compatibility Guide modal.
+- Includes gun support information.
+- Includes port mapping requirements.
+- Includes game-specific notes and requirements.
 
 ---
 
@@ -497,7 +653,7 @@ Returns driver update logs.
 
 ## GET /api/iconset
 
-Returns active dashboard icon set.
+Returns current dashboard icon style.
 
 ### Response
 
@@ -512,6 +668,7 @@ Returns active dashboard icon set.
 
 - pal
 - us
+
 ---
 
 ## POST /api/iconset
@@ -531,11 +688,14 @@ Returns active dashboard icon set.
   "ok": true
 }
 ```
+
 ---
 
 # Firmware APIs
 
 ## GET /api/firmware/status
+
+Returns current firmware flashing status.
 
 ### Response
 
@@ -550,6 +710,14 @@ Returns active dashboard icon set.
   "last_result": ""
 }
 ```
+
+### Possible States
+
+- idle
+- flashing
+- complete
+- error
+
 ---
 
 ## GET /api/firmware/logs
@@ -558,12 +726,15 @@ Returns active dashboard icon set.
 
 ```json
 {
-  "logs": "<firmware log>"
+  "logs": "<firmware logs>"
 }
 ```
+
 ---
 
 ## GET /api/firmware/list
+
+Returns available firmware files.
 
 ### Response
 
@@ -571,13 +742,17 @@ Returns active dashboard icon set.
 {
   "ok": true,
   "files": [
-    "firmware.hex"
+    "KONAMI.HEX",
+    "GCON45.HEX"
   ]
 }
 ```
+
 ---
 
 ## GET /api/firmware/ports
+
+Returns available adapter ports suitable for flashing.
 
 ### Response
 
@@ -585,41 +760,106 @@ Returns active dashboard icon set.
 {
   "ok": true,
   "ports": [
-    "/dev/ttyGCON45S_0",
-    "/dev/ttyGCON45S_1"
+    {
+      "port": "/dev/ttyGCON45S_0",
+      "device": "CH340",
+      "expected_baud": "57600"
+    }
   ]
 }
 ```
+
+### Device Types
+
+- CH340
+- FTDI
+- CP2102
+- ATmega16U2
+- Unknown
+
 ---
 
 ## POST /api/firmware/flash
+
+Flashes firmware to a connected adapter.
 
 ### Request
 
 ```json
 {
-  "filename": "firmware.hex",
-  "port": "/dev/ttyGCON45S_0",
-  "baud": "57600"
+  "filename": "KONAMI.HEX",
+  "port": "/dev/ttyGCON45S_0"
 }
 ```
 
-### Supported Baud Rates
-
-- 57600
-- 115200
-
 ### Validation
 
-- Only `.hex` files accepted
-- `.with_bootloader.` images rejected
-- Single flash operation at a time
+- Only `.hex` firmware files allowed
+- `.with_bootloader.` files rejected
+- One flash operation at a time
 
 ### Errors
 
-- 400 Invalid firmware
-- 404 Firmware not found
-- 409 Busy
+| Code | Description |
+|--------|--------|
+| 400 | Invalid firmware |
+| 404 | Firmware not found |
+| 409 | Flash already running |
+| 500 | Flash failed |
+
+---
+
+# SindenPS Platform Updates
+
+## GET /api/sindenps/status
+
+Returns update state.
+
+### Response
+
+```json
+{
+  "ok": true,
+  "running": false
+}
+```
+
+---
+
+## POST /api/sindenps/update
+
+Starts a platform update.
+
+### Response
+
+```json
+{
+  "ok": true
+}
+```
+
+### Busy Response
+
+```json
+{
+  "ok": false,
+  "error": "Update already running"
+}
+```
+
+---
+
+## GET /api/sindenps/logs
+
+Returns update logs.
+
+### Response
+
+```json
+{
+  "logs": "<platform update log>"
+}
+```
 
 ---
 
@@ -627,7 +867,7 @@ Returns active dashboard icon set.
 
 ## GET /manifest.json
 
-Returns dashboard web-app manifest.
+Returns web app manifest.
 
 ## GET /apple-touch-icon.png
 
@@ -637,67 +877,100 @@ Returns Apple home-screen icon.
 
 # Static Assets
 
-- /logo.png
-- /ps1.png
-- /ps1-u.png
-- /ps2.png
-- /ps2-u.png
-- /hb.png
-- /hb-u.png
-- /sony.png
-- /pal.png
-- /ntsc.png
-- /analog.png
-- /dht.png
-- /load.png
-- /offline.png
-- /favicon.ico
-- /apple-touch-icon.png
-- /manifest.json
+```text
+/logo.png
+
+/ps1.png
+/ps1-u.png
+
+/ps2.png
+/ps2-u.png
+
+/hb.png
+/hb-u.png
+
+/sony.png
+
+/philips.png
+/philips-u.png
+
+/pal.png
+/ntsc.png
+/analog.png
+/dht.png
+
+/load.png
+/offline.png
+
+/favicon.ico
+/apple-touch-icon.png
+/manifest.json
+```
 
 ---
 
 # Frontend Integration Notes
 
-The dashboard uses fetch() and live polling.
+The dashboard relies heavily on fetch() polling.
 
 | Function | Interval |
 |-----------|-----------|
 | Service Status | 1 second |
 | Service Logs | 1 second |
-| Lightgun Log | 1 second |
+| Lightgun Runtime Log | 1 second |
 | Platform Detection | 2 seconds |
+| Mode Indicator Refresh | 2 seconds |
+| Firmware Port Refresh | 3 seconds |
 | Adapter Detection | 5 seconds |
-| Temperature | 5 seconds |
+| Temperature Refresh | 5 seconds |
 | Firmware Status | 5 seconds |
+| Firmware Logs | 5 seconds |
 | Platform Update Status | 5 seconds |
-| Driver Update Status | 5 seconds |
+| Platform Update Logs | 5 seconds |
 
-Features include:
+---
+
+# Dashboard Features
 
 - Automatic platform detection
-- Dynamic theme switching
+- Automatic adapter detection
+- Dynamic vendor themes
+- Philips CD-i support
+- Hyper Blaster support
+- Sony Gun support
 - Dual adapter support
-- Live log streaming
-- Live firmware logs
-- Live update logs
+- Live service logs
+- Live runtime logs
+- Firmware flashing
+- Firmware log streaming
+- Platform updates
 - Profile management
 - Backup management
+- Game compatibility guide
+- Fan curve editor
+- Fan service installation
 - Mobile pull-to-refresh support
+- Progressive Web App support
 
 ---
 
 # Security Notes
 
-The dashboard can perform privileged actions including:
+The dashboard can perform privileged operations including:
 
-- systemctl operations
-- configuration file modification
+- systemctl service control
+- lightgun service restart
 - firmware flashing
-- software updates
-- system reboot and shutdown
+- configuration editing
+- profile activation
+- profile deletion
+- backup restoration
+- platform updates
+- fan controller installation
+- fan controller configuration
+- system reboot
+- system shutdown
 
 This software is intended for trusted local network environments only.
 
-Do not expose the dashboard directly to the Internet.
-
+⚠️ Do not expose the dashboard directly to the Internet.
